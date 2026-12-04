@@ -21,12 +21,12 @@ function AboutFaqSection() {
   }
 
   return (
-    <section className="about-faq-section" id="about-faq">
-      <div className="about-faq-heading">
+    <section className="faq-section about-faq-section" id="about-faq">
+      <div className="faq-heading">
         <h2>Frequently Asked Questions</h2>
         <p>
           Clear answers to common questions about our platform, services and
-          application.
+          application
         </p>
       </div>
 
@@ -38,6 +38,7 @@ function AboutFaqSection() {
             type="button"
             role="tab"
             aria-selected={activeCategory === category}
+            className={activeCategory === category ? 'active' : ''}
             aria-controls="faq-list"
             onClick={() => selectCategory(category)}
           >
@@ -57,28 +58,24 @@ function AboutFaqSection() {
           const answerId = `faq-answer-${faq.category.toLowerCase()}`
 
           return (
-            <article className={`faq-item${isOpen ? ' is-open' : ''}`} key={faq.question}>
+            <article
+              className={`faq-item${isOpen ? ' open' : ''}`}
+              key={faq.question}
+            >
               <button
-                className="faq-question"
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={answerId}
                 onClick={() => setOpenQuestion(isOpen ? null : faq.question)}
               >
-                <img src="/assets/about/about-help.svg" alt="" aria-hidden="true" />
-                <span>{faq.question}</span>
-                <img
-                  className="faq-chevron"
-                  src="/assets/chevron-down.svg"
-                  alt=""
-                  aria-hidden="true"
-                />
+                <span className="faq-question">{faq.question}</span>
+                <svg className="faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
               </button>
-              {isOpen && (
-                <div className="faq-answer" id={answerId}>
-                  <p>{faq.answer}</p>
-                </div>
-              )}
+              <p id={answerId} hidden={!isOpen}>
+                {faq.answer}
+              </p>
             </article>
           )
         })}
