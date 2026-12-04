@@ -15,7 +15,7 @@ function HeroSection() {
         <div className="hero-actions">
           <a
             className="button button-navy"
-            href="mailto:info@refstaffingltd.co.uk?subject=Staffing%20request"
+            href="/request-staff"
           >
             Request Staff
           </a>

@@ -4,6 +4,7 @@ export type Benefit = {
 }
 
 export type Service = {
+  slug: string
   title: string
   description: string
   image: string
@@ -55,6 +56,7 @@ export const benefits: Benefit[] = [
 
 export const services: Service[] = [
   {
+    slug: 'residential-care-homes',
     title: 'Residential Care Homes',
     description:
       'Reliable cover to support full-time residential teams with everyday care, routine supervision, and continuous resident support.',
@@ -62,6 +64,7 @@ export const services: Service[] = [
     alt: 'Care professional supporting a resident in a care home',
   },
   {
+    slug: 'supported-living',
     title: 'Supported Living Services',
     description:
       'Dedicated agency workers who promote independence, life skills, and safe daily routines for individuals in supported housing settings.',
@@ -69,6 +72,7 @@ export const services: Service[] = [
     alt: 'Care professional assisting a person in supported living',
   },
   {
+    slug: 'dementia-services',
     title: 'Dementia Services',
     description:
       'Compassionate staff trained in person-centred care, gentle redirection, and supportive routines for individuals living with memory loss.',
@@ -76,6 +80,7 @@ export const services: Service[] = [
     alt: 'Care professional providing attentive support',
   },
   {
+    slug: 'community-care',
     title: 'Community-Based Care Settings',
     description:
       'Flexible, dependable personnel to assist with home visits, outreach support, and daily care routines in local community environments.',

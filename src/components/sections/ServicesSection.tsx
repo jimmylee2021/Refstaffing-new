@@ -22,7 +22,7 @@ function ServicesSection() {
               <p>{service.description}</p>
               {index === services.length - 1 && (
                 <div className="service-actions" id="join">
-                  <ArrowLink href="mailto:info@refstaffingltd.co.uk?subject=Staffing%20request">
+                  <ArrowLink href="/request-staff">
                     Request staff
                   </ArrowLink>
                   <ArrowLink href="mailto:info@refstaffingltd.co.uk?subject=Join%20the%20team">
