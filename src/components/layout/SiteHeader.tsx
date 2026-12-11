@@ -2,7 +2,17 @@ import { useState } from 'react'
 import siteLogo from '../../assets/Group 435.svg'
 
 type SiteHeaderProps = {
-  activePage?: 'home' | 'services' | 'about' | 'contact' | 'request-staff'
+  activePage?:
+    | 'home'
+    | 'services'
+    | 'about'
+    | 'contact'
+    | 'request-staff'
+    | 'recruitment'
+    | 'dbs'
+    | 'right-to-work'
+    | 'mandatory-training'
+    | 'etips'
 }
 
 const categoryDirectories = [
@@ -10,11 +20,11 @@ const categoryDirectories = [
     name: 'Compliance & Training',
     icon: '/assets/category-directory/layout.svg',
     links: [
-      { title: 'Recruitment and vetting', href: '/about-us#about-standards' },
-      { title: 'DBS checked staff', href: '/about-us#about-standards' },
-      { title: 'Right to Work Verification', href: '/about-us#about-standards' },
-      { title: 'Mandatory Training', href: '/about-us#about-standards' },
-      { title: 'ETIPS Training', href: '/about-us#about-standards' },
+      { title: 'Recruitment and vetting', href: '/recruitment-and-vetting' },
+      { title: 'DBS checked staff', href: '/dbs-checked-staff' },
+      { title: 'Right to Work Verification', href: '/right-to-work' },
+      { title: 'Mandatory Training', href: '/mandatory-training' },
+      { title: 'ETIPS Training', href: '/etips-training' },
       { title: 'Safeguarding Compliance', href: '/about-us#about-standards' },
       { title: 'Quality Assurance', href: '/about-us#about-standards' },
       { title: 'Insurance Information', href: '/about-us#about-standards' },
@@ -140,7 +150,7 @@ function SiteHeader({ activePage = 'home' }: SiteHeaderProps) {
         >
           Request Staff
         </a>
-        <a className="button button-outline" href="/#contact">Log in</a>
+        <a className="button button-outline" href="/#contact">Apply Now</a>
       </div>
     </header>
   )

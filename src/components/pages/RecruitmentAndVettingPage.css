@@ -1,0 +1,470 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap');
+
+.recruitment-page {
+  background: #fff;
+  overflow: hidden;
+}
+
+.recruitment-hero {
+  background: rgb(221 255 252 / 42%);
+  height: 845px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.recruitment-hero-content {
+  margin: 0 auto;
+  max-width: 1000px;
+  padding-top: 316px;
+}
+
+.recruitment-hero h1 {
+  color: #080b0d;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+}
+
+.recruitment-hero-content > p {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 34px auto 0;
+  max-width: 746px;
+}
+
+.recruitment-hero-actions {
+  align-items: center;
+  display: flex;
+  gap: 45px;
+  justify-content: center;
+  margin-top: 80px;
+}
+
+.recruitment-join-button {
+  align-items: center;
+  background: var(--navy);
+  border-radius: 6px;
+  color: #fff;
+  display: inline-flex;
+  font-size: 25px;
+  font-weight: 500;
+  height: 67px;
+  justify-content: center;
+  text-decoration: none;
+  width: 273px;
+}
+
+.recruitment-request-link {
+  align-items: center;
+  color: var(--teal);
+  display: inline-flex;
+  font-size: 25px;
+  font-weight: 500;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.recruitment-request-link img {
+  height: 24px;
+  width: 24px;
+}
+
+.recruitment-clearance {
+  margin: 0 auto;
+  max-width: 1739px;
+  padding-top: 58px;
+}
+
+.recruitment-pill {
+  align-items: center;
+  background: rgb(227 253 251 / 50%);
+  border: 0.6px solid var(--navy);
+  border-radius: 24.5px;
+  color: #111;
+  display: flex;
+  font-size: 14px;
+  font-weight: 300;
+  height: 38px;
+  justify-content: center;
+  margin: 0 auto;
+  width: 452px;
+}
+
+.recruitment-clearance-intro {
+  margin: 105px auto 0;
+  text-align: center;
+}
+
+.recruitment-clearance-intro h2,
+.recruitment-journey-content > h2 {
+  color: #111;
+  font-size: 43px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.recruitment-clearance-intro > p {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 19px auto 0;
+  max-width: 810px;
+}
+
+.clearance-grid {
+  display: grid;
+  gap: 70px 50px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 78px 0 0 5.68%;
+  max-width: 1562px;
+  width: 90.61%;
+}
+
+.clearance-card {
+  border: 0.5px solid #686262;
+  border-radius: 15px;
+  min-height: 296px;
+  padding: 36px 40px;
+  position: relative;
+}
+
+.clearance-card h3 {
+  color: #000;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.clearance-card > p {
+  color: #000;
+  font-size: 15px;
+  line-height: 1.2;
+  margin: 64px 0 0;
+}
+
+.recruitment-stages-pill {
+  margin-top: 146px;
+  width: 223px;
+}
+
+.recruitment-journey {
+  display: grid;
+  gap: 47px;
+  grid-template-columns: 640fr 899fr;
+  margin: 143px auto 181px;
+  max-width: 1739px;
+  padding: 0 55px 0 98px;
+}
+
+.recruitment-journey-image {
+  border-radius: 20px;
+  display: block;
+  height: 601px;
+  margin-top: 3px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.recruitment-journey-content > h2 {
+  font-size: 43px;
+  text-align: left;
+}
+
+.recruitment-journey-intro {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 12px 0 0;
+  max-width: 680px;
+}
+
+.recruitment-journey-button {
+  align-items: center;
+  background: var(--navy);
+  border-radius: 35px;
+  color: #fff;
+  display: inline-flex;
+  font-size: 20px;
+  font-weight: 400;
+  gap: 6px;
+  height: 50px;
+  margin-top: 26px;
+  padding: 0 18px 0 32px;
+  text-decoration: none;
+  width: 234px;
+}
+
+.recruitment-journey-button img {
+  height: 24px;
+  width: 24px;
+}
+
+.recruitment-step-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 72px;
+}
+
+.recruitment-step {
+  border: 0.4px solid #000;
+  border-radius: 20px;
+  height: 270px;
+  padding: 24px 18px;
+}
+
+.recruitment-step-current {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+.recruitment-step-number {
+  height: 52px;
+  margin: 0 auto;
+  position: relative;
+  width: 52px;
+}
+
+.recruitment-step-number img {
+  display: block;
+  height: 52px;
+  width: 52px;
+}
+
+.recruitment-step-number span {
+  color: #000;
+  font-size: 20px;
+  font-weight: 700;
+  left: 50%;
+  line-height: 1;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.recruitment-step:not(.recruitment-step-current) .recruitment-step-number span {
+  color: #fff;
+}
+
+.recruitment-step h3 {
+  color: #000;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 18px 0 0;
+}
+
+.recruitment-step-current h3,
+.recruitment-step-current > p {
+  color: #fff;
+}
+
+.recruitment-step > p {
+  color: #000;
+  font-size: 10px;
+  line-height: 1.2;
+  margin: 18px 0 0;
+}
+
+.recruitment-disclaimer {
+  color: #000;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 33px 0 0;
+}
+
+.recruitment-page > .site-footer {
+  min-height: 481px;
+}
+
+@media (max-width: 1100px) {
+  .recruitment-hero {
+    height: 760px;
+  }
+
+  .recruitment-hero-content {
+    padding-top: 275px;
+  }
+
+  .recruitment-clearance {
+    padding: 48px 24px 0;
+  }
+
+  .clearance-grid {
+    gap: 32px 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+
+  .clearance-card {
+    padding: 28px 24px;
+  }
+
+  .clearance-card h3 {
+    font-size: 24px;
+  }
+
+  .clearance-card > p {
+    font-size: 16px;
+    margin-top: 48px;
+  }
+
+  .recruitment-journey {
+    gap: 32px;
+    grid-template-columns: 1fr;
+    margin-bottom: 110px;
+    margin-top: 72px;
+    padding: 0 24px;
+  }
+
+  .recruitment-journey-content > h2 {
+    font-size: 34px;
+  }
+
+  .recruitment-journey-image {
+    height: auto;
+    max-width: 640px;
+  }
+
+  .recruitment-step-grid {
+    gap: 10px;
+  }
+
+  .recruitment-step {
+    padding: 20px 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .recruitment-hero {
+    height: 680px;
+    padding: 0 20px;
+  }
+
+  .recruitment-hero-content {
+    padding-top: 235px;
+  }
+
+  .recruitment-hero h1 {
+    font-size: clamp(38px, 9vw, 52px);
+  }
+
+  .recruitment-hero-content > p {
+    font-size: 16px;
+  }
+
+  .recruitment-hero-actions {
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 44px;
+  }
+
+  .recruitment-join-button {
+    font-size: 20px;
+    height: 56px;
+    width: 230px;
+  }
+
+  .recruitment-request-link {
+    font-size: 20px;
+  }
+
+  .recruitment-clearance {
+    padding: 42px 20px 0;
+  }
+
+  .recruitment-pill {
+    font-size: 12px;
+    max-width: 100%;
+  }
+
+  .recruitment-clearance-intro {
+    margin-top: 64px;
+  }
+
+  .recruitment-clearance-intro h2,
+  .recruitment-journey-content > h2 {
+    font-size: 32px;
+  }
+
+  .recruitment-clearance-intro > p,
+  .recruitment-journey-intro {
+    font-size: 16px;
+  }
+
+  .clearance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 48px;
+  }
+
+  .clearance-card {
+    min-height: 280px;
+    padding: 24px 20px;
+  }
+
+  .clearance-card h3 {
+    font-size: 20px;
+  }
+
+  .clearance-card > p {
+    font-size: 14px;
+    margin-top: 40px;
+  }
+
+  .recruitment-stages-pill {
+    margin-top: 72px;
+  }
+
+  .recruitment-journey {
+    grid-template-columns: 1fr;
+    margin: 72px auto 100px;
+    padding: 0 20px;
+  }
+
+  .recruitment-journey-image {
+    height: auto;
+    margin: 0;
+    min-height: 0;
+    aspect-ratio: 640 / 601;
+  }
+
+  .recruitment-journey-button {
+    margin-top: 20px;
+  }
+
+  .recruitment-step-grid {
+    grid-template-columns: 1fr;
+    margin-top: 36px;
+  }
+
+  .recruitment-step {
+    height: auto;
+    min-height: 220px;
+    padding: 24px;
+  }
+
+  .recruitment-step h3,
+  .recruitment-step > p {
+    font-size: 14px;
+    margin-top: 18px;
+  }
+
+  .recruitment-disclaimer {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .clearance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clearance-card {
+    min-height: 250px;
+  }
+}

@@ -4,6 +4,11 @@ import AboutUsPage from './components/pages/AboutUsPage'
 import ServicesPage from './components/pages/ServicesPage'
 import ContactUsPage from './components/pages/ContactUsPage'
 import RequestStaffPage from './components/pages/RequestStaffPage'
+import RecruitmentAndVettingPage from './components/pages/RecruitmentAndVettingPage'
+import DbsCheckedStaffPage from './components/pages/DbsCheckedStaffPage'
+import RightToWorkPage from './components/pages/RightToWorkPage'
+import MandatoryTrainingPage from './components/pages/MandatoryTrainingPage'
+import EtipsTrainingPage from './components/pages/EtipsTrainingPage'
 import SiteFooter from './components/layout/SiteFooter'
 import SiteHeader from './components/layout/SiteHeader'
 import BenefitsSection from './components/sections/BenefitsSection'
@@ -16,6 +21,11 @@ function App() {
   const isServicesPage = pathname === '/services'
   const isContactPage = pathname === '/contact-us'
   const isRequestStaffPage = pathname === '/request-staff'
+  const isRecruitmentAndVettingPage = pathname === '/recruitment-and-vetting'
+  const isDbsCheckedStaffPage = pathname === '/dbs-checked-staff'
+  const isRightToWorkPage = pathname === '/right-to-work'
+  const isMandatoryTrainingPage = pathname === '/mandatory-training'
+  const isEtipsTrainingPage = pathname === '/etips-training'
 
   useEffect(() => {
     document.title = isAboutPage
@@ -26,16 +36,66 @@ function App() {
           ? 'Contact Us | REF Staffing Ltd'
           : isRequestStaffPage
             ? 'Request Staff | REF Staffing Ltd'
-            : 'REF Staffing Ltd | Healthcare & Social Care Staffing'
-  }, [isAboutPage, isServicesPage, isContactPage, isRequestStaffPage])
+            : isRecruitmentAndVettingPage
+              ? 'Recruitment and Vetting | REF Staffing Ltd'
+              : isDbsCheckedStaffPage
+                ? 'DBS Checked Staff | REF Staffing Ltd'
+                : isRightToWorkPage
+                  ? 'Right to Work Verification | REF Staffing Ltd'
+                  : isMandatoryTrainingPage
+                    ? 'Mandatory Training | REF Staffing Ltd'
+                    : isEtipsTrainingPage
+                      ? 'Essential Training in Prevention and Safety (ETIPS) | REF Staffing Ltd'
+                      : 'REF Staffing Ltd | Healthcare & Social Care Staffing'
+  }, [
+    isAboutPage,
+    isServicesPage,
+    isContactPage,
+    isRequestStaffPage,
+    isRecruitmentAndVettingPage,
+    isDbsCheckedStaffPage,
+    isRightToWorkPage,
+    isMandatoryTrainingPage,
+    isEtipsTrainingPage,
+  ])
 
   return (
     <div className="site-shell">
       <SiteHeader
-        activePage={isAboutPage ? 'about' : isServicesPage ? 'services' : isContactPage ? 'contact' : isRequestStaffPage ? 'request-staff' : 'home'}
+        activePage={
+          isAboutPage
+            ? 'about'
+            : isServicesPage
+              ? 'services'
+              : isContactPage
+                ? 'contact'
+                : isRequestStaffPage
+                  ? 'request-staff'
+                  : isDbsCheckedStaffPage
+                    ? 'dbs'
+                    : isRightToWorkPage
+                      ? 'right-to-work'
+                      : isMandatoryTrainingPage
+                        ? 'mandatory-training'
+                        : isEtipsTrainingPage
+                          ? 'etips'
+                        : isRecruitmentAndVettingPage
+                          ? 'recruitment'
+                          : 'home'
+        }
       />
       {isAboutPage ? (
         <AboutUsPage />
+      ) : isDbsCheckedStaffPage ? (
+        <DbsCheckedStaffPage />
+      ) : isRightToWorkPage ? (
+        <RightToWorkPage />
+      ) : isMandatoryTrainingPage ? (
+        <MandatoryTrainingPage />
+      ) : isEtipsTrainingPage ? (
+        <EtipsTrainingPage />
+      ) : isRecruitmentAndVettingPage ? (
+        <RecruitmentAndVettingPage />
       ) : isServicesPage ? (
         <ServicesPage />
       ) : isContactPage ? (
