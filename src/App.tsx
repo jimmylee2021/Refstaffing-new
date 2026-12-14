@@ -11,6 +11,7 @@ import MandatoryTrainingPage from './components/pages/MandatoryTrainingPage'
 import EtipsTrainingPage from './components/pages/EtipsTrainingPage'
 import SafeguardingCompliancePage from './components/pages/SafeguardingCompliancePage'
 import QualityAssurancePage from './components/pages/QualityAssurancePage'
+import NotFoundPage from './components/pages/NotFoundPage'
 import SiteFooter from './components/layout/SiteFooter'
 import SiteHeader from './components/layout/SiteHeader'
 import BenefitsSection from './components/sections/BenefitsSection'
@@ -30,6 +31,19 @@ function App() {
   const isEtipsTrainingPage = pathname === '/etips-training'
   const isSafeguardingCompliancePage = pathname === '/safeguarding-compliance'
   const isQualityAssurancePage = pathname === '/quality-assurance'
+  const isHomePage = pathname === ''
+  const isNotFoundPage = !isHomePage
+    && !isAboutPage
+    && !isServicesPage
+    && !isContactPage
+    && !isRequestStaffPage
+    && !isRecruitmentAndVettingPage
+    && !isDbsCheckedStaffPage
+    && !isRightToWorkPage
+    && !isMandatoryTrainingPage
+    && !isEtipsTrainingPage
+    && !isSafeguardingCompliancePage
+    && !isQualityAssurancePage
 
   useEffect(() => {
     document.title = isAboutPage
@@ -54,7 +68,9 @@ function App() {
                         ? 'Safeguarding Compliance | REF Staffing Ltd'
                         : isQualityAssurancePage
                           ? 'Quality Assurance | REF Staffing Ltd'
-                          : 'REF Staffing Ltd | Healthcare & Social Care Staffing'
+                          : isNotFoundPage
+                            ? 'Page not found | REF Staffing Ltd'
+                            : 'REF Staffing Ltd | Healthcare & Social Care Staffing'
   }, [
     isAboutPage,
     isServicesPage,
@@ -67,13 +83,16 @@ function App() {
     isEtipsTrainingPage,
     isSafeguardingCompliancePage,
     isQualityAssurancePage,
+    isNotFoundPage,
   ])
 
   return (
     <div className="site-shell">
       <SiteHeader
         activePage={
-          isAboutPage
+          isNotFoundPage
+            ? 'none'
+            : isAboutPage
             ? 'about'
             : isServicesPage
               ? 'services'
@@ -98,7 +117,9 @@ function App() {
                                 : 'home'
         }
       />
-      {isAboutPage ? (
+      {isNotFoundPage ? (
+        <NotFoundPage />
+      ) : isAboutPage ? (
         <AboutUsPage />
       ) : isDbsCheckedStaffPage ? (
         <DbsCheckedStaffPage />

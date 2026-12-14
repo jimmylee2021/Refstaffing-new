@@ -1,5 +1,15 @@
 {
     "rewrites": [
-        { "source": "/(.*)", "destination": "/index.html" }
+        { "source": "/about-us", "destination": "/index.html" },
+        { "source": "/services", "destination": "/index.html" },
+        { "source": "/contact-us", "destination": "/index.html" },
+        { "source": "/request-staff", "destination": "/index.html" },
+        { "source": "/recruitment-and-vetting", "destination": "/index.html" },
+        { "source": "/dbs-checked-staff", "destination": "/index.html" },
+        { "source": "/right-to-work", "destination": "/index.html" },
+        { "source": "/mandatory-training", "destination": "/index.html" },
+        { "source": "/etips-training", "destination": "/index.html" },
+        { "source": "/safeguarding-compliance", "destination": "/index.html" },
+        { "source": "/quality-assurance", "destination": "/index.html" }
     ]
 }

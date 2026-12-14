@@ -16,6 +16,7 @@ type SiteHeaderProps = {
     | 'etips'
     | 'safeguarding'
     | 'quality-assurance'
+    | 'none'
 }
 
 const categoryDirectories = [
