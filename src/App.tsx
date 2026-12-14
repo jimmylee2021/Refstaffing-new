@@ -9,6 +9,8 @@ import DbsCheckedStaffPage from './components/pages/DbsCheckedStaffPage'
 import RightToWorkPage from './components/pages/RightToWorkPage'
 import MandatoryTrainingPage from './components/pages/MandatoryTrainingPage'
 import EtipsTrainingPage from './components/pages/EtipsTrainingPage'
+import SafeguardingCompliancePage from './components/pages/SafeguardingCompliancePage'
+import QualityAssurancePage from './components/pages/QualityAssurancePage'
 import SiteFooter from './components/layout/SiteFooter'
 import SiteHeader from './components/layout/SiteHeader'
 import BenefitsSection from './components/sections/BenefitsSection'
@@ -26,6 +28,8 @@ function App() {
   const isRightToWorkPage = pathname === '/right-to-work'
   const isMandatoryTrainingPage = pathname === '/mandatory-training'
   const isEtipsTrainingPage = pathname === '/etips-training'
+  const isSafeguardingCompliancePage = pathname === '/safeguarding-compliance'
+  const isQualityAssurancePage = pathname === '/quality-assurance'
 
   useEffect(() => {
     document.title = isAboutPage
@@ -46,7 +50,11 @@ function App() {
                     ? 'Mandatory Training | REF Staffing Ltd'
                     : isEtipsTrainingPage
                       ? 'Essential Training in Prevention and Safety (ETIPS) | REF Staffing Ltd'
-                      : 'REF Staffing Ltd | Healthcare & Social Care Staffing'
+                      : isSafeguardingCompliancePage
+                        ? 'Safeguarding Compliance | REF Staffing Ltd'
+                        : isQualityAssurancePage
+                          ? 'Quality Assurance | REF Staffing Ltd'
+                          : 'REF Staffing Ltd | Healthcare & Social Care Staffing'
   }, [
     isAboutPage,
     isServicesPage,
@@ -57,6 +65,8 @@ function App() {
     isRightToWorkPage,
     isMandatoryTrainingPage,
     isEtipsTrainingPage,
+    isSafeguardingCompliancePage,
+    isQualityAssurancePage,
   ])
 
   return (
@@ -79,9 +89,13 @@ function App() {
                         ? 'mandatory-training'
                         : isEtipsTrainingPage
                           ? 'etips'
-                        : isRecruitmentAndVettingPage
-                          ? 'recruitment'
-                          : 'home'
+                          : isSafeguardingCompliancePage
+                            ? 'safeguarding'
+                            : isQualityAssurancePage
+                              ? 'quality-assurance'
+                              : isRecruitmentAndVettingPage
+                                ? 'recruitment'
+                                : 'home'
         }
       />
       {isAboutPage ? (
@@ -94,6 +108,10 @@ function App() {
         <MandatoryTrainingPage />
       ) : isEtipsTrainingPage ? (
         <EtipsTrainingPage />
+      ) : isSafeguardingCompliancePage ? (
+        <SafeguardingCompliancePage />
+      ) : isQualityAssurancePage ? (
+        <QualityAssurancePage />
       ) : isRecruitmentAndVettingPage ? (
         <RecruitmentAndVettingPage />
       ) : isServicesPage ? (

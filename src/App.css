@@ -80,17 +80,59 @@
   width: 18px;
 }
 
-.category-dropdown {
+.category-dropdown-overlay {
+  align-items: flex-start;
   background: #fff;
-  border: 1px solid rgb(5 43 81 / 10%);
-  border-radius: 14px;
-  box-shadow: 0 16px 42px rgb(5 43 81 / 16%);
-  padding: 18px;
-  position: absolute;
-  right: 24px;
-  top: calc(100% + 10px);
-  width: min(680px, calc(100vw - 48px));
-  z-index: 6;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(32px, 6vh, 64px) clamp(20px, 5vw, 80px);
+  position: fixed;
+  z-index: 10;
+}
+
+.category-dropdown {
+  margin: 0 auto;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.category-dropdown-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.category-dropdown-heading h2 {
+  color: var(--navy);
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.category-close {
+  align-items: center;
+  background: #fff;
+  border: 1px solid rgb(5 43 81 / 18%);
+  border-radius: 8px;
+  color: var(--navy);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  gap: 10px;
+  padding: 10px 14px;
+}
+
+.category-close:hover {
+  background: var(--pale-teal);
+}
+
+.category-close span {
+  font-size: 24px;
+  line-height: 0.8;
 }
 
 .category-search {
@@ -778,25 +820,26 @@
     padding: 10px 0;
   }
 
+  .category-dropdown-overlay {
+    padding: 28px 24px;
+  }
+
   .category-dropdown {
-    border: 0;
-    box-shadow: none;
-    margin-top: 8px;
-    max-height: min(55vh, 430px);
-    overflow-y: auto;
-    padding: 12px;
-    position: static;
-    width: 100%;
+    max-width: 100%;
   }
 
   .category-directory {
     gap: 12px;
-    grid-template-columns: minmax(120px, 40%) minmax(0, 1fr);
+    grid-template-columns: 1fr;
     min-height: 0;
   }
 
   .category-rail {
-    padding-right: 10px;
+    border-bottom: 1px solid #e8ebed;
+    border-right: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: 10px;
+    padding-right: 0;
   }
 
   .category-rail button {
@@ -899,20 +942,12 @@
     width: 100%;
   }
 
-  .category-dropdown {
-    padding: 10px;
+  .category-dropdown-overlay {
+    padding: 24px 18px;
   }
 
   .category-directory {
-    grid-template-columns: 1fr;
-  }
-
-  .category-rail {
-    border-bottom: 1px solid #e8ebed;
-    border-right: 0;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-bottom: 10px;
-    padding-right: 0;
+    gap: 10px;
   }
 
   .category-rail button {
