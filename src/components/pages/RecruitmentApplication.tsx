@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import SiteFooter from '../layout/SiteFooter'
+import ApplicationsClosedDialog from '../shared/ApplicationsClosedDialog'
 import './RecruitmentApplication.css'
 
 type InitialData = {
@@ -165,6 +166,7 @@ export function InitialRecruitmentForm() {
   return (
     <div className="recruitment-application">
       <ApplicationHero />
+      <ApplicationsClosedDialog />
       <main className="application-main">
         <div className="application-pill">Staff Application</div>
         <form onSubmit={nextStep} noValidate>

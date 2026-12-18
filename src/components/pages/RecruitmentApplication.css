@@ -102,7 +102,27 @@
 }
 
 .application-fields label,
-.declaration-fields label:not(.checkbox-row),
+.declaration-fields label:not(.checkbox-row) {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.application-fields label > input,
+.application-fields label > select,
+.application-fields label > textarea,
+.declaration-fields label:not(.checkbox-row) > input,
+.declaration-fields label:not(.checkbox-row) > textarea {
+  display: block;
+  margin-top: 10px;
+}
+
+.application-fields label > .field-error,
+.declaration-fields label:not(.checkbox-row) > .field-error {
+  display: block;
+  margin-top: 6px;
+}
+
 .training-table label,
 .privacy-step label:not(.checkbox-row) {
   display: grid;
@@ -115,6 +135,7 @@
 .declaration-fields label > span[aria-hidden="true"] {
   color: #000;
   display: inline;
+  margin-left: 4px;
 }
 
 .application-fields input,
@@ -127,8 +148,8 @@
   border: 0.3px solid #000;
   border-radius: 11px;
   font-size: 16px;
-  min-height: 89px;
-  padding: 18px 20px;
+  min-height: 50px;
+  padding: 15px 20px;
   width: 100%;
 }
 
@@ -418,4 +439,5 @@
   .confirmation-card {
     padding: 36px 20px;
   }
+
 }

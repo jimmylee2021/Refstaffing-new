@@ -1,0 +1,41 @@
+.applications-closed-dialog {
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgb(5 43 81 / 24%);
+  color: var(--ink);
+  max-width: min(560px, calc(100vw - 36px));
+  padding: 0;
+  width: 100%;
+}
+
+.applications-closed-dialog::backdrop {
+  background: rgb(5 43 81 / 58%);
+  backdrop-filter: blur(3px);
+}
+
+.applications-closed-content {
+  padding: 42px;
+  text-align: center;
+}
+
+.applications-closed-content .application-pill {
+  margin-bottom: 28px;
+}
+
+.applications-closed-content h2 {
+  color: var(--navy);
+  font-size: clamp(26px, 5vw, 36px);
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+
+.applications-closed-content p {
+  line-height: 1.6;
+  margin: 0 0 28px;
+}
+
+@media (max-width: 760px) {
+  .applications-closed-content {
+    padding: 32px 22px;
+  }
+}
