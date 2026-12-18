@@ -19,7 +19,7 @@ function HeroSection() {
           >
             Request Staff
           </a>
-          <ArrowLink href="mailto:info@refstaffingltd.co.uk?subject=Join%20the%20team">
+          <ArrowLink href="/apply">
             Join The Team
           </ArrowLink>
         </div>

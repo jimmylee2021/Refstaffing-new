@@ -48,7 +48,7 @@ function DbsCheckedStaffPage() {
             <div className="dbs-hero-actions">
               <a
                 className="dbs-join-button"
-                href="mailto:info@refstaffingltd.co.uk?subject=Join%20the%20team"
+                href="/apply"
               >
                 Join The Team
               </a>

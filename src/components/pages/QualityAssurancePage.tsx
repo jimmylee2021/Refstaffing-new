@@ -58,7 +58,7 @@ function QualityAssurancePage() {
             <div className="quality-assurance-hero-actions">
               <a
                 className="quality-assurance-join-button"
-                href="mailto:info@refstaffingltd.co.uk?subject=Join%20the%20team"
+                href="/apply"
               >
                 Join The Team
               </a>

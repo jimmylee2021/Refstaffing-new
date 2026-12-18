@@ -53,7 +53,7 @@ function SafeguardingCompliancePage() {
             <div className="safeguarding-hero-actions">
               <a
                 className="safeguarding-join-button"
-                href="mailto:info@refstaffingltd.co.uk?subject=Join%20the%20team"
+                href="/apply"
               >
                 Join The Team
               </a>

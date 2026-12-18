@@ -48,7 +48,7 @@ function RightToWorkPage() {
             <div className="right-to-work-hero-actions">
               <a
                 className="right-to-work-join-button"
-                href="mailto:info@refstaffingltd.co.uk?subject=Join%20the%20team"
+                href="/apply"
               >
                 Join The Team
               </a>

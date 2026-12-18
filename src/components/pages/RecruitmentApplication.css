@@ -1,0 +1,421 @@
+.recruitment-application {
+  background: #fff;
+  min-height: 100vh;
+}
+
+.application-hero {
+  align-items: center;
+  background: var(--teal);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  height: 612px;
+  justify-content: center;
+  padding: 120px 24px 40px;
+  text-align: center;
+}
+
+.application-hero h1 {
+  font-size: 60px;
+  line-height: 1.2;
+  margin: 0;
+  max-width: 803px;
+}
+
+.application-hero p {
+  font-size: 25px;
+  line-height: 1.2;
+  margin: 34px auto 0;
+  max-width: 943px;
+}
+
+.application-main,
+.confirmation-main {
+  margin: 0 auto;
+  max-width: 1153px;
+  padding: 58px 24px 110px;
+}
+
+.application-pill {
+  align-items: center;
+  background: rgb(227 253 251 / 50%);
+  border: 0.3px solid #000;
+  border-radius: 50px;
+  display: flex;
+  height: 53px;
+  justify-content: center;
+  margin: 0 auto 62px;
+  width: 277px;
+}
+
+.application-form-heading {
+  margin-bottom: 28px;
+}
+
+.application-form-heading h2 {
+  font-size: 40px;
+  margin: 0 0 16px;
+}
+
+.application-form-heading p {
+  line-height: 1.5;
+  margin: 0;
+  max-width: 1151px;
+}
+
+.application-progress {
+  margin: 32px 0;
+}
+
+.application-progress > span {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.application-progress-track {
+  background: #e8eeee;
+  border-radius: 20px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.application-progress-track div {
+  background: var(--teal);
+  height: 100%;
+  transition: width 180ms ease;
+}
+
+.application-section-title {
+  font-size: 30px;
+  margin: 34px 0 28px;
+  text-align: center;
+}
+
+.application-fields,
+.declaration-fields,
+.training-table,
+.privacy-step {
+  display: grid;
+  gap: 28px;
+}
+
+.application-fields label,
+.declaration-fields label:not(.checkbox-row),
+.training-table label,
+.privacy-step label:not(.checkbox-row) {
+  display: grid;
+  font-size: 18px;
+  font-weight: 600;
+  gap: 10px;
+}
+
+.application-fields label > span[aria-hidden="true"],
+.declaration-fields label > span[aria-hidden="true"] {
+  color: #000;
+  display: inline;
+}
+
+.application-fields input,
+.application-fields select,
+.application-fields textarea,
+.declaration-fields input,
+.declaration-fields textarea,
+.training-table input {
+  background: #fff;
+  border: 0.3px solid #000;
+  border-radius: 11px;
+  font-size: 16px;
+  min-height: 89px;
+  padding: 18px 20px;
+  width: 100%;
+}
+
+.application-fields textarea,
+.declaration-fields textarea {
+  min-height: 170px;
+  resize: vertical;
+}
+
+.application-fields h4 {
+  font-size: 28px;
+  margin: 24px 0 0;
+  text-align: center;
+}
+
+.application-note {
+  font-style: italic;
+  margin: 0;
+  text-align: center;
+}
+
+.checkbox-row {
+  align-items: flex-start;
+  display: flex;
+  font-size: 18px;
+  gap: 14px;
+  line-height: 1.5;
+}
+
+.checkbox-row input,
+.checkbox-option input,
+.training-course input {
+  accent-color: var(--teal);
+  height: 22px;
+  margin-top: 2px;
+  width: 22px;
+}
+
+.field-error {
+  color: #b42318;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.application-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 44px;
+}
+
+.primary-button,
+.secondary-button,
+.add-button {
+  align-items: center;
+  border: 0;
+  border-radius: 11px;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 20px;
+  justify-content: center;
+  min-height: 69px;
+  min-width: 350px;
+  padding: 12px 24px;
+  text-decoration: none;
+}
+
+.primary-button {
+  background: var(--teal);
+  color: #fff;
+}
+
+.secondary-button {
+  background: var(--teal);
+  color: #fff;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.add-button {
+  background: #fff;
+  border: 1px solid var(--navy);
+  color: var(--navy);
+  margin-top: 8px;
+  min-width: 300px;
+}
+
+.file-upload {
+  display: grid;
+  gap: 10px;
+}
+
+.file-upload > label {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.file-upload-box {
+  align-items: center;
+  border: 1px dashed #777;
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 240px;
+  padding: 24px;
+  position: relative;
+  text-align: center;
+}
+
+.file-upload-box input {
+  border: 0;
+  cursor: pointer;
+  min-height: 62px;
+  padding: 0;
+  width: auto;
+}
+
+.file-upload-box small {
+  margin-top: 8px;
+}
+
+.selected-file {
+  align-items: center;
+  border: 1px solid #d7dfdf;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+
+.selected-file button {
+  background: transparent;
+  border: 0;
+  color: #b42318;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.qualification-group {
+  border-top: 1px solid #dfe7e6;
+  display: grid;
+  gap: 28px;
+  padding-top: 28px;
+}
+
+.training-table {
+  border-top: 1px solid #dfe7e6;
+  padding-top: 28px;
+}
+
+.training-row {
+  align-items: end;
+  border-bottom: 1px solid #edf1f1;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 2fr 1fr 1fr;
+  padding-bottom: 18px;
+}
+
+.training-row label {
+  font-size: 14px;
+  min-width: 0;
+}
+
+.training-row input {
+  min-height: 56px;
+  padding: 10px;
+}
+
+.training-course {
+  align-items: center;
+  display: flex !important;
+  font-size: 16px !important;
+  gap: 12px;
+}
+
+.application-fields fieldset,
+.privacy-step fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.application-fields legend,
+.privacy-step legend {
+  font-size: 25px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.option-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 12px 0;
+}
+
+.checkbox-option {
+  align-items: center;
+  display: inline-flex !important;
+  gap: 8px;
+  min-width: 100px;
+}
+
+.privacy-step .application-section-title {
+  margin-top: 20px;
+}
+
+.confirmation-main {
+  min-height: 520px;
+  padding-bottom: 160px;
+}
+
+.confirmation-card {
+  border: 1px solid #dfe7e6;
+  border-radius: 18px;
+  margin: 40px auto 0;
+  max-width: 760px;
+  padding: 58px;
+  text-align: center;
+}
+
+.confirmation-card h2 {
+  font-size: 38px;
+  margin: 0 0 18px;
+}
+
+.confirmation-card p {
+  line-height: 1.6;
+  margin: 0 0 32px;
+}
+
+@media (max-width: 760px) {
+  .application-hero {
+    height: 520px;
+  }
+
+  .application-hero h1 {
+    font-size: 38px;
+  }
+
+  .application-hero p {
+    font-size: 16px;
+  }
+
+  .application-main,
+  .confirmation-main {
+    padding: 38px 18px 72px;
+  }
+
+  .application-pill {
+    height: 48px;
+    margin-bottom: 38px;
+    max-width: 240px;
+    width: 100%;
+  }
+
+  .application-form-heading h2 {
+    font-size: 30px;
+  }
+
+  .application-section-title {
+    font-size: 24px;
+  }
+
+  .application-navigation {
+    flex-direction: column-reverse;
+    gap: 14px;
+  }
+
+  .primary-button,
+  .secondary-button,
+  .add-button {
+    min-height: 58px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .training-row {
+    grid-template-columns: 1fr;
+  }
+
+  .confirmation-card {
+    padding: 36px 20px;
+  }
+}

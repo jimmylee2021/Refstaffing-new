@@ -82,7 +82,7 @@ function RecruitmentAndVettingPage() {
             <div className="recruitment-hero-actions">
               <a
                 className="recruitment-join-button"
-                href="mailto:info@refstaffingltd.co.uk?subject=Join%20the%20team"
+                href="/apply"
               >
                 Join The Team
               </a>
@@ -129,7 +129,7 @@ function RecruitmentAndVettingPage() {
             </p>
             <a
               className="recruitment-journey-button"
-              href="mailto:info@refstaffingltd.co.uk?subject=Join%20the%20team"
+              href="/apply"
             >
               Join The Team
               <img src="/assets/recruitment/arrow-narrow-right.svg" alt="" aria-hidden="true" />

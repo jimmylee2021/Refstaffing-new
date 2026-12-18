@@ -38,7 +38,7 @@ const categoryDirectories = [
     icon: '/assets/category-directory/user-plus.svg',
     links: [
       { title: 'Request Staff', href: '/request-staff' },
-      { title: 'Join The Team', href: 'mailto:info@refstaffingltd.co.uk?subject=Join%20the%20team' },
+      { title: 'Join The Team', href: '/apply' },
     ],
   },
 ]
@@ -114,7 +114,7 @@ function SiteHeader({ activePage = 'home' }: SiteHeaderProps) {
           >
             Request Staff
           </a>
-          <a className="button button-outline" href="/#contact">Apply Now</a>
+          <a className="button button-outline" href="/apply">Apply Now</a>
         </div>
       </header>
       {categoriesOpen && createPortal(

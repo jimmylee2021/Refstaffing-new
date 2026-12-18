@@ -25,7 +25,7 @@ function ServicesSection() {
                   <ArrowLink href="/request-staff">
                     Request staff
                   </ArrowLink>
-                  <ArrowLink href="mailto:info@refstaffingltd.co.uk?subject=Join%20the%20team">
+                  <ArrowLink href="/apply">
                     Join the team
                   </ArrowLink>
                 </div>

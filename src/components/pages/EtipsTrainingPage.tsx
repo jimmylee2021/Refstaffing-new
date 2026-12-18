@@ -38,7 +38,7 @@ function EtipsTrainingPage() {
             <div className="etips-hero-actions">
               <a
                 className="etips-join-button"
-                href="mailto:info@refstaffingltd.co.uk?subject=Join%20the%20team"
+                href="/apply"
               >
                 Join The Team
               </a>
@@ -79,7 +79,7 @@ function EtipsTrainingPage() {
           </p>
           <a
             className="etips-evidence-button"
-            href="mailto:info@refstaffingltd.co.uk?subject=Join%20the%20team"
+            href="/apply"
           >
             Join The Team
             <img src="/assets/recruitment/arrow-narrow-right.svg" alt="" aria-hidden="true" />

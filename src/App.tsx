@@ -18,6 +18,8 @@ import SiteHeader from './components/layout/SiteHeader'
 import BenefitsSection from './components/sections/BenefitsSection'
 import HeroSection from './components/sections/HeroSection'
 import ServicesSection from './components/sections/ServicesSection'
+import { InitialRecruitmentForm, Confirmation } from './components/pages/RecruitmentApplication'
+import FullRecruitmentApplication from './components/pages/FullRecruitmentApplication'
 
 function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '')
@@ -33,6 +35,10 @@ function App() {
   const isSafeguardingCompliancePage = pathname === '/safeguarding-compliance'
   const isQualityAssurancePage = pathname === '/quality-assurance'
   const isPrivacyPolicyPage = pathname === '/privacy-policy'
+  const isInitialApplication = pathname === '/apply'
+  const isInitialConfirmation = pathname === '/initial-application-confirmation'
+  const continuationMatch = pathname.match(/^\/complete-application\/(.+)$/)
+  const isFullApplication = Boolean(continuationMatch)
   const isHomePage = pathname === ''
   const isNotFoundPage = !isHomePage
     && !isAboutPage
@@ -47,6 +53,9 @@ function App() {
     && !isSafeguardingCompliancePage
     && !isQualityAssurancePage
     && !isPrivacyPolicyPage
+    && !isInitialApplication
+    && !isInitialConfirmation
+    && !isFullApplication
 
   useEffect(() => {
     document.title = isAboutPage
@@ -57,7 +66,7 @@ function App() {
           ? 'Contact Us | REF Staffing Ltd'
           : isRequestStaffPage
             ? 'Request Staff | REF Staffing Ltd'
-            : isRecruitmentAndVettingPage
+            : isRecruitmentAndVettingPage || isInitialApplication || isInitialConfirmation || isFullApplication
               ? 'Recruitment and Vetting | REF Staffing Ltd'
               : isDbsCheckedStaffPage
                 ? 'DBS Checked Staff | REF Staffing Ltd'
@@ -73,9 +82,15 @@ function App() {
                           ? 'Quality Assurance | REF Staffing Ltd'
                           : isPrivacyPolicyPage
                             ? 'Privacy Policy | REF Staffing Ltd'
-                            : isNotFoundPage
-                              ? 'Page not found | REF Staffing Ltd'
-                              : 'REF Staffing Ltd | Healthcare & Social Care Staffing'
+                            : isInitialApplication
+                              ? 'Staff Application | REF Staffing Ltd'
+                              : isInitialConfirmation
+                                ? 'Application Received | REF Staffing Ltd'
+                                : isFullApplication
+                                  ? 'Complete Application | REF Staffing Ltd'
+                                  : isNotFoundPage
+                                    ? 'Page not found | REF Staffing Ltd'
+                                    : 'REF Staffing Ltd | Healthcare & Social Care Staffing'
   }, [
     isAboutPage,
     isServicesPage,
@@ -89,6 +104,9 @@ function App() {
     isSafeguardingCompliancePage,
     isQualityAssurancePage,
     isPrivacyPolicyPage,
+    isInitialApplication,
+    isInitialConfirmation,
+    isFullApplication,
     isNotFoundPage,
   ])
 
@@ -118,7 +136,7 @@ function App() {
                             ? 'safeguarding'
                             : isQualityAssurancePage
                               ? 'quality-assurance'
-                              : isRecruitmentAndVettingPage
+                              : isRecruitmentAndVettingPage || isInitialApplication || isInitialConfirmation || isFullApplication
                                 ? 'recruitment'
                                 : 'home'
         }
@@ -141,6 +159,12 @@ function App() {
         <QualityAssurancePage />
       ) : isPrivacyPolicyPage ? (
         <PrivacyPolicyPage />
+      ) : isInitialApplication ? (
+        <InitialRecruitmentForm />
+      ) : isInitialConfirmation ? (
+        <Confirmation />
+      ) : isFullApplication ? (
+        <FullRecruitmentApplication token={continuationMatch?.[1] ?? ''} />
       ) : isRecruitmentAndVettingPage ? (
         <RecruitmentAndVettingPage />
       ) : isServicesPage ? (
