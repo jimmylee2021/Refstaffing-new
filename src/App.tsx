@@ -11,6 +11,7 @@ import MandatoryTrainingPage from './components/pages/MandatoryTrainingPage'
 import EtipsTrainingPage from './components/pages/EtipsTrainingPage'
 import SafeguardingCompliancePage from './components/pages/SafeguardingCompliancePage'
 import QualityAssurancePage from './components/pages/QualityAssurancePage'
+import PrivacyPolicyPage from './components/pages/PrivacyPolicyPage'
 import NotFoundPage from './components/pages/NotFoundPage'
 import SiteFooter from './components/layout/SiteFooter'
 import SiteHeader from './components/layout/SiteHeader'
@@ -31,6 +32,7 @@ function App() {
   const isEtipsTrainingPage = pathname === '/etips-training'
   const isSafeguardingCompliancePage = pathname === '/safeguarding-compliance'
   const isQualityAssurancePage = pathname === '/quality-assurance'
+  const isPrivacyPolicyPage = pathname === '/privacy-policy'
   const isHomePage = pathname === ''
   const isNotFoundPage = !isHomePage
     && !isAboutPage
@@ -44,6 +46,7 @@ function App() {
     && !isEtipsTrainingPage
     && !isSafeguardingCompliancePage
     && !isQualityAssurancePage
+    && !isPrivacyPolicyPage
 
   useEffect(() => {
     document.title = isAboutPage
@@ -68,9 +71,11 @@ function App() {
                         ? 'Safeguarding Compliance | REF Staffing Ltd'
                         : isQualityAssurancePage
                           ? 'Quality Assurance | REF Staffing Ltd'
-                          : isNotFoundPage
-                            ? 'Page not found | REF Staffing Ltd'
-                            : 'REF Staffing Ltd | Healthcare & Social Care Staffing'
+                          : isPrivacyPolicyPage
+                            ? 'Privacy Policy | REF Staffing Ltd'
+                            : isNotFoundPage
+                              ? 'Page not found | REF Staffing Ltd'
+                              : 'REF Staffing Ltd | Healthcare & Social Care Staffing'
   }, [
     isAboutPage,
     isServicesPage,
@@ -83,6 +88,7 @@ function App() {
     isEtipsTrainingPage,
     isSafeguardingCompliancePage,
     isQualityAssurancePage,
+    isPrivacyPolicyPage,
     isNotFoundPage,
   ])
 
@@ -96,7 +102,7 @@ function App() {
             ? 'about'
             : isServicesPage
               ? 'services'
-              : isContactPage
+              : isContactPage || isPrivacyPolicyPage
                 ? 'contact'
                 : isRequestStaffPage
                   ? 'request-staff'
@@ -133,6 +139,8 @@ function App() {
         <SafeguardingCompliancePage />
       ) : isQualityAssurancePage ? (
         <QualityAssurancePage />
+      ) : isPrivacyPolicyPage ? (
+        <PrivacyPolicyPage />
       ) : isRecruitmentAndVettingPage ? (
         <RecruitmentAndVettingPage />
       ) : isServicesPage ? (

@@ -69,7 +69,7 @@ function SiteFooter() {
         <span>Copyright © 2026 REF Staffing L.T.D. All rights reserved.</span>
         <div>
           <a href="#contact">Terms of Use</a>
-          <a href="#contact">Privacy Policy</a>
+          <a href="/privacy-policy">Privacy Policy</a>
         </div>
       </div>
     </footer>
