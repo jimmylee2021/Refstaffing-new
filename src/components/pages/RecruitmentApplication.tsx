@@ -199,10 +199,18 @@ export function InitialRecruitmentForm() {
         message?: string
         error?: string
         application_id?: number
+        details?: Record<string, string[] | undefined>
       }
 
       if (!response.ok) {
-        throw new Error(result.error || 'We could not submit your application. Please try again.')
+        const detailMessage = result.details
+          ? Object.entries(result.details)
+              .flatMap(([field, messages]) => (messages ?? []).map((message) => `${field}: ${message}`))
+              .join(' | ')
+          : ''
+        throw new Error(detailMessage
+          ? `${result.error || 'Please check your application.'} Details: ${detailMessage}`
+          : result.error || 'We could not submit your application. Please try again.')
       }
       if (!result.application_id) {
         throw new Error('The server did not confirm an application number. Please contact REF Staffing before submitting again.')
