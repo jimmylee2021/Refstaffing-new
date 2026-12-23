@@ -269,14 +269,14 @@ export function InitialRecruitmentForm() {
 
           {step === 2 && (
             <div className="declaration-fields">
-              {[
+              {([
                 ['declaration1', 'I confirm that the information in this application is true, accurate and complete.'],
                 ['declaration2', 'I authorise REF Staffing Ltd to verify relevant information at the appropriate recruitment stage.'],
                 ['declaration3', 'I understand that any offer is conditional on satisfactory role-appropriate pre-employment checks.'],
                 ['declaration4', 'I understand that this is an application for zero-hours agency work. Assignments and minimum hours are not guaranteed.'],
                 ['declaration5', 'I have read the linked REF Staffing Ltd Recruitment Privacy Notice.'],
-              ].map(([key, text]) => (
-                <label className="checkbox-row" key={key}><input type="checkbox" checked={data[key as 'declaration1']} onChange={(e) => setValue(key as 'declaration1', e.target.checked)} /><span>{text}</span></label>
+              ] as const).map(([key, text]) => (
+                <label className="checkbox-row" key={key}><input type="checkbox" checked={data[key]} onChange={(e) => setValue(key, e.target.checked)} /><span>{text}</span></label>
               ))}
               <FieldError>{errors.declarations}</FieldError>
               <label>Applicant Name<span aria-hidden="true">*</span><input value={data.applicantName} onChange={(e) => setValue('applicantName', e.target.value)} placeholder="Full Legal Name" /><FieldError>{errors.applicantName}</FieldError></label>
