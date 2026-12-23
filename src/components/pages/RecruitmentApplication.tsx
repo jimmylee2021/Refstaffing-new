@@ -111,7 +111,7 @@ export function InitialRecruitmentForm() {
     setErrors((current) => ({ ...current, [key]: '' }))
   }
 
-  function validate() {
+  function validate(form: HTMLFormElement) {
     const next: Record<string, string> = {}
     if (step === 0) {
       if (!data.firstName.trim()) next.firstName = 'Enter your first name.'
@@ -134,8 +134,8 @@ export function InitialRecruitmentForm() {
     }
     if (step === 2) {
       const declarations = ['declaration1', 'declaration2', 'declaration3', 'declaration4', 'declaration5'] as const
-      if (declarations.some((key) => !data[key])) next.declarations = 'Complete every declaration.'
-      if (!data.agreeAll) next.agreeAll = 'Agree to all declarations.'
+      if (declarations.some((key) => !form.querySelector<HTMLInputElement>(`input[name="${key}"]`)?.checked)) next.declarations = 'Complete every declaration.'
+      if (!form.querySelector<HTMLInputElement>('input[name="agreeAll"]')?.checked) next.agreeAll = 'Agree to all declarations.'
       if (!data.applicantName.trim()) next.applicantName = 'Enter your full legal name.'
       if (!data.declarationDate) next.declarationDate = 'Enter the declaration date.'
     }
@@ -145,7 +145,7 @@ export function InitialRecruitmentForm() {
 
   async function nextStep(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!validate()) return
+    if (!validate(event.currentTarget)) return
 
     if (step !== initialSteps.length - 1) {
       setStep((current) => current + 1)
@@ -172,12 +172,12 @@ export function InitialRecruitmentForm() {
         mainDuties: data.mainDuties.trim(),
         qualifications: data.qualifications.trim(),
         awardingBody: data.awardingBody.trim(),
-        declaration1: data.declaration1,
-        declaration2: data.declaration2,
-        declaration3: data.declaration3,
-        declaration4: data.declaration4,
-        declaration5: data.declaration5,
-        agreeAll: data.agreeAll,
+        declaration1: event.currentTarget.querySelector<HTMLInputElement>('input[name="declaration1"]')?.checked ?? data.declaration1,
+        declaration2: event.currentTarget.querySelector<HTMLInputElement>('input[name="declaration2"]')?.checked ?? data.declaration2,
+        declaration3: event.currentTarget.querySelector<HTMLInputElement>('input[name="declaration3"]')?.checked ?? data.declaration3,
+        declaration4: event.currentTarget.querySelector<HTMLInputElement>('input[name="declaration4"]')?.checked ?? data.declaration4,
+        declaration5: event.currentTarget.querySelector<HTMLInputElement>('input[name="declaration5"]')?.checked ?? data.declaration5,
+        agreeAll: event.currentTarget.querySelector<HTMLInputElement>('input[name="agreeAll"]')?.checked ?? data.agreeAll,
         applicantName: data.applicantName.trim(),
         declarationDate: data.declarationDate,
       }
@@ -276,12 +276,12 @@ export function InitialRecruitmentForm() {
                 ['declaration4', 'I understand that this is an application for zero-hours agency work. Assignments and minimum hours are not guaranteed.'],
                 ['declaration5', 'I have read the linked REF Staffing Ltd Recruitment Privacy Notice.'],
               ] as const).map(([key, text]) => (
-                <label className="checkbox-row" key={key}><input type="checkbox" checked={data[key]} onChange={(e) => setValue(key, e.target.checked)} /><span>{text}</span></label>
+                <label className="checkbox-row" key={key}><input type="checkbox" name={key} checked={data[key]} onChange={(e) => setValue(key, e.target.checked)} /><span>{text}</span></label>
               ))}
               <FieldError>{errors.declarations}</FieldError>
               <label>Applicant Name<span aria-hidden="true">*</span><input value={data.applicantName} onChange={(e) => setValue('applicantName', e.target.value)} placeholder="Full Legal Name" /><FieldError>{errors.applicantName}</FieldError></label>
               <label>Date<span aria-hidden="true">*</span><input type="date" value={data.declarationDate} onChange={(e) => setValue('declarationDate', e.target.value)} /><FieldError>{errors.declarationDate}</FieldError></label>
-              <label className="checkbox-row"><input type="checkbox" checked={data.agreeAll} onChange={(e) => setValue('agreeAll', e.target.checked)} /><span>I agree to all the declaration above.</span></label>
+              <label className="checkbox-row"><input type="checkbox" name="agreeAll" checked={data.agreeAll} onChange={(e) => setValue('agreeAll', e.target.checked)} /><span>I agree to all the declaration above.</span></label>
               <FieldError>{errors.agreeAll}</FieldError>
             </div>
           )}
