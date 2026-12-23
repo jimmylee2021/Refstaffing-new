@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import SiteFooter from '../layout/SiteFooter'
+import ApplicationsClosedDialog from '../shared/ApplicationsClosedDialog'
 import './RecruitmentApplication.css'
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://grand-cyan-goldfinch-34.hostingersite.com/api/v1').replace(/\/$/, '')
@@ -235,6 +236,7 @@ export function InitialRecruitmentForm() {
 
   return (
     <div className="recruitment-application">
+      <ApplicationsClosedDialog />
       <ApplicationHero />
       <main className="application-main">
         <div className="application-pill">Staff Application</div>
