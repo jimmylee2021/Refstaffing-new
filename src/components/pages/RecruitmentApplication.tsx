@@ -3,6 +3,8 @@ import SiteFooter from '../layout/SiteFooter'
 import ApplicationsClosedDialog from '../shared/ApplicationsClosedDialog'
 import './RecruitmentApplication.css'
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://grand-cyan-goldfinch-34.hostingersite.com/api/v1').replace(/\/$/, '')
+
 type InitialData = {
   firstName: string
   lastName: string
@@ -94,6 +96,7 @@ function FileUpload({
 export function InitialRecruitmentForm() {
   const [step, setStep] = useState(0)
   const [submitted, setSubmitted] = useState(false)
+  const [applicationId, setApplicationId] = useState<number | null>(null)
   const [loading, setLoading] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [data, setData] = useState<InitialData>({
@@ -141,19 +144,77 @@ export function InitialRecruitmentForm() {
     return Object.keys(next).length === 0
   }
 
-  function nextStep(event: FormEvent) {
+  async function nextStep(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!validate()) return
-    if (step === initialSteps.length - 1) {
-      setLoading(true)
-      window.setTimeout(() => {
-        setLoading(false)
-        setSubmitted(true)
-        window.history.pushState({}, '', '/initial-application-confirmation')
-      }, 700)
-    } else {
+
+    if (step !== initialSteps.length - 1) {
       setStep((current) => current + 1)
       window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+
+    // Do not silently discard selected certificates. The private upload endpoint
+    // will be connected before certificate-bearing submissions are enabled.
+    if (data.trainingCertificates.length > 0) {
+      setErrors({ uploads: 'Secure certificate upload is being connected. Please remove the selected files and submit the application without attachments for now.' })
+      return
+    }
+
+    setLoading(true)
+    setErrors({})
+    try {
+      const response = await fetch(`${API_BASE_URL}/applications/stage1`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName: data.firstName.trim(),
+          lastName: data.lastName.trim(),
+          email: data.email.trim(),
+          phone: data.phone.trim(),
+          dateOfBirth: data.dateOfBirth,
+          postalCode: data.postalCode.trim(),
+          role: data.role,
+          rightToWork: data.rightToWork,
+          employer: data.employer.trim(),
+          jobTitle: data.jobTitle.trim(),
+          startDate: data.startDate,
+          endDate: data.endDate,
+          mainDuties: data.mainDuties.trim(),
+          qualifications: data.qualifications.trim(),
+          awardingBody: data.awardingBody.trim(),
+          declaration1: data.declaration1,
+          declaration2: data.declaration2,
+          declaration3: data.declaration3,
+          declaration4: data.declaration4,
+          declaration5: data.declaration5,
+          agreeAll: data.agreeAll,
+          applicantName: data.applicantName.trim(),
+          declarationDate: data.declarationDate,
+        }),
+      })
+
+      const result = await response.json().catch(() => ({})) as {
+        message?: string
+        error?: string
+        application_id?: number
+      }
+
+      if (!response.ok) {
+        throw new Error(result.error || 'We could not submit your application. Please try again.')
+      }
+      if (!result.application_id) {
+        throw new Error('The server did not confirm an application number. Please contact REF Staffing before submitting again.')
+      }
+
+      setApplicationId(result.application_id)
+      setSubmitted(true)
+      window.history.pushState({}, '', '/initial-application-confirmation')
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } catch (error) {
+      setErrors({ server: error instanceof Error ? error.message : 'A network error occurred. Please try again.' })
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -161,7 +222,7 @@ export function InitialRecruitmentForm() {
     if (step > 0) setStep((current) => current - 1)
   }
 
-  if (submitted) return <Confirmation />
+  if (submitted) return <Confirmation applicationId={applicationId} />
 
   return (
     <div className="recruitment-application">
@@ -174,6 +235,8 @@ export function InitialRecruitmentForm() {
             <h2>Staff Application Form</h2>
             <p>Complete this application to register your interest. It takes about 15 minutes. Right-to-work, DBS and certificate checks happen later, with our team.</p>
           </div>
+          {errors.server && <p className="field-error" role="alert">{errors.server}</p>}
+          {errors.uploads && <p className="field-error" role="alert">{errors.uploads}</p>}
           <Progress steps={initialSteps} current={step} />
           <h3 className="application-section-title">{initialSteps[step]}</h3>
 
@@ -204,7 +267,8 @@ export function InitialRecruitmentForm() {
               <p className="application-note">Care or health qualifications you hold.</p>
               <label>Qualifications<span aria-hidden="true">*</span><input value={data.qualifications} onChange={(e) => setValue('qualifications', e.target.value)} /><FieldError>{errors.qualifications}</FieldError></label>
               <label>Awarding body<span aria-hidden="true">*</span><input value={data.awardingBody} onChange={(e) => setValue('awardingBody', e.target.value)} /><FieldError>{errors.awardingBody}</FieldError></label>
-              <FileUpload label="Upload training certificates (optional)" hint="PDF, JPG or PNG. Files are sent securely and checked by our team." accept=".pdf,.jpg,.jpeg,.png" files={data.trainingCertificates} onChange={(files) => setValue('trainingCertificates', files)} />
+              <FileUpload label="Upload training certificates (optional)" hint="PDF, JPG or PNG. Secure upload is being connected; selected files cannot be submitted yet." accept=".pdf,.jpg,.jpeg,.png" files={data.trainingCertificates} onChange={(files) => setValue('trainingCertificates', files)} />
+              <FieldError>{errors.uploads}</FieldError>
             </div>
           )}
 
@@ -238,7 +302,7 @@ export function InitialRecruitmentForm() {
   )
 }
 
-export function Confirmation() {
+export function Confirmation({ applicationId }: { applicationId?: number | null }) {
   return (
     <div className="recruitment-application">
       <ApplicationHero />
@@ -246,6 +310,7 @@ export function Confirmation() {
         <div className="confirmation-card">
           <h2>Initial application received</h2>
           <p>Your initial application has been received. A continuation link will be sent to your email address.</p>
+          {applicationId && <p>Application reference: <strong>{applicationId}</strong></p>}
           <a className="primary-button" href="/recruitment-and-vetting">Return to recruitment</a>
         </div>
       </main>
