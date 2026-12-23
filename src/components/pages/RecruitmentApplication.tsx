@@ -111,7 +111,7 @@ export function InitialRecruitmentForm() {
     setErrors((current) => ({ ...current, [key]: '' }))
   }
 
-  function validate() {
+  function validate(form: HTMLFormElement) {
     const next: Record<string, string> = {}
     if (step === 0) {
       if (!data.firstName.trim()) next.firstName = 'Enter your first name.'
@@ -134,8 +134,13 @@ export function InitialRecruitmentForm() {
     }
     if (step === 2) {
       const declarations = ['declaration1', 'declaration2', 'declaration3', 'declaration4', 'declaration5'] as const
-      if (declarations.some((key) => !data[key])) next.declarations = 'Complete every declaration.'
-      if (!data.agreeAll) next.agreeAll = 'Agree to all declarations.'
+      const unchecked = declarations.filter((key) => {
+        const checkbox = form.querySelector<HTMLInputElement>(`input[type="checkbox"][name="${key}"]`)
+        return !checkbox?.checked
+      })
+      if (unchecked.length) next.declarations = `Please tick every declaration. Still unchecked: ${unchecked.join(', ')}.`
+      const agreeAll = form.querySelector<HTMLInputElement>('input[type="checkbox"][name="agreeAll"]')
+      if (!agreeAll?.checked) next.agreeAll = 'Tick the final agreement checkbox.'
       if (!data.applicantName.trim()) next.applicantName = 'Enter your full legal name.'
       if (!data.declarationDate) next.declarationDate = 'Enter the declaration date.'
     }
@@ -145,7 +150,7 @@ export function InitialRecruitmentForm() {
 
   async function nextStep(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!validate()) return
+    if (!validate(event.currentTarget)) return
 
     if (step !== initialSteps.length - 1) {
       setStep((current) => current + 1)
@@ -177,7 +182,7 @@ export function InitialRecruitmentForm() {
         declaration3: event.currentTarget.querySelector<HTMLInputElement>('input[name="declaration3"]')?.checked ?? data.declaration3,
         declaration4: event.currentTarget.querySelector<HTMLInputElement>('input[name="declaration4"]')?.checked ?? data.declaration4,
         declaration5: event.currentTarget.querySelector<HTMLInputElement>('input[name="declaration5"]')?.checked ?? data.declaration5,
-        agreeAll: data.agreeAll,
+        agreeAll: event.currentTarget.querySelector<HTMLInputElement>('input[name="agreeAll"]')?.checked ?? data.agreeAll,
         applicantName: data.applicantName.trim(),
         declarationDate: data.declarationDate,
       }
