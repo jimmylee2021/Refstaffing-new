@@ -153,44 +153,41 @@ export function InitialRecruitmentForm() {
       return
     }
 
-    // Do not silently discard selected certificates. The private upload endpoint
-    // will be connected before certificate-bearing submissions are enabled.
-    if (data.trainingCertificates.length > 0) {
-      setErrors({ uploads: 'Secure certificate upload is being connected. Please remove the selected files and submit the application without attachments for now.' })
-      return
-    }
-
     setLoading(true)
     setErrors({})
     try {
+      const applicationPayload = {
+        firstName: data.firstName.trim(),
+        lastName: data.lastName.trim(),
+        email: data.email.trim(),
+        phone: data.phone.trim(),
+        dateOfBirth: data.dateOfBirth,
+        postalCode: data.postalCode.trim(),
+        role: data.role,
+        rightToWork: data.rightToWork,
+        employer: data.employer.trim(),
+        jobTitle: data.jobTitle.trim(),
+        startDate: data.startDate,
+        endDate: data.endDate,
+        mainDuties: data.mainDuties.trim(),
+        qualifications: data.qualifications.trim(),
+        awardingBody: data.awardingBody.trim(),
+        declaration1: data.declaration1,
+        declaration2: data.declaration2,
+        declaration3: data.declaration3,
+        declaration4: data.declaration4,
+        declaration5: data.declaration5,
+        agreeAll: data.agreeAll,
+        applicantName: data.applicantName.trim(),
+        declarationDate: data.declarationDate,
+      }
+      const formData = new FormData()
+      formData.append('application', JSON.stringify(applicationPayload))
+      data.trainingCertificates.forEach((file) => formData.append('trainingCertificates', file))
+
       const response = await fetch(`${API_BASE_URL}/applications/stage1`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          firstName: data.firstName.trim(),
-          lastName: data.lastName.trim(),
-          email: data.email.trim(),
-          phone: data.phone.trim(),
-          dateOfBirth: data.dateOfBirth,
-          postalCode: data.postalCode.trim(),
-          role: data.role,
-          rightToWork: data.rightToWork,
-          employer: data.employer.trim(),
-          jobTitle: data.jobTitle.trim(),
-          startDate: data.startDate,
-          endDate: data.endDate,
-          mainDuties: data.mainDuties.trim(),
-          qualifications: data.qualifications.trim(),
-          awardingBody: data.awardingBody.trim(),
-          declaration1: data.declaration1,
-          declaration2: data.declaration2,
-          declaration3: data.declaration3,
-          declaration4: data.declaration4,
-          declaration5: data.declaration5,
-          agreeAll: data.agreeAll,
-          applicantName: data.applicantName.trim(),
-          declarationDate: data.declarationDate,
-        }),
+        body: formData,
       })
 
       const result = await response.json().catch(() => ({})) as {
@@ -265,7 +262,7 @@ export function InitialRecruitmentForm() {
               <p className="application-note">Care or health qualifications you hold.</p>
               <label>Qualifications<span aria-hidden="true">*</span><input value={data.qualifications} onChange={(e) => setValue('qualifications', e.target.value)} /><FieldError>{errors.qualifications}</FieldError></label>
               <label>Awarding body<span aria-hidden="true">*</span><input value={data.awardingBody} onChange={(e) => setValue('awardingBody', e.target.value)} /><FieldError>{errors.awardingBody}</FieldError></label>
-              <FileUpload label="Upload training certificates (optional)" hint="PDF, JPG or PNG. Secure upload is being connected; selected files cannot be submitted yet." accept=".pdf,.jpg,.jpeg,.png" files={data.trainingCertificates} onChange={(files) => setValue('trainingCertificates', files)} />
+              <FileUpload label="Upload training certificates (optional)" hint="PDF, JPG or PNG." accept=".pdf,.jpg,.jpeg,.png" files={data.trainingCertificates} onChange={(files) => setValue('trainingCertificates', files)} />
               <FieldError>{errors.uploads}</FieldError>
             </div>
           )}
