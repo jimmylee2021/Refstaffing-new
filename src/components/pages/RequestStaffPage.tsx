@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import './RequestStaffPage.css'
 import SiteFooter from '../layout/SiteFooter'
-import ApplicationsClosedDialog from '../shared/ApplicationsClosedDialog'
+
 
 type RequestFormValues = {
   organisationName: string
@@ -81,6 +81,9 @@ function RequestField({ id, label, required = false, children }: RequestFieldPro
 function RequestStaffPage() {
   const [step, setStep] = useState(0)
   const [values, setValues] = useState<RequestFormValues>(initialValues)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitMessage, setSubmitMessage] = useState('')
+  const [submitError, setSubmitError] = useState(false)
 
   function updateValue<Key extends keyof RequestFormValues>(
     key: Key,
@@ -89,8 +92,11 @@ function RequestStaffPage() {
     setValues((currentValues) => ({ ...currentValues, [key]: value }))
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+
+    if (isSubmitting) return
 
     if (step < steps.length - 1) {
       setStep((currentStep) => currentStep + 1)
@@ -98,31 +104,49 @@ function RequestStaffPage() {
       return
     }
 
-    const subject = encodeURIComponent(`Staffing request from ${values.organisationName}`)
-    const body = encodeURIComponent([
-      `Organisation: ${values.organisationName}`,
-      `Organisation type: ${values.organisationType}`,
-      `Contact person: ${values.contactPerson}`,
-      `Job title: ${values.jobTitle}`,
-      `Business email: ${values.businessEmail}`,
-      `Telephone: ${values.telephone}`,
-      `Service address: ${values.serviceAddress}`,
-      `Preferred contact method: ${values.preferredContactMethod}`,
-      '',
-      `Position required: ${values.positionRequired}`,
-      `Number of workers: ${values.numberOfWorkers}`,
-      `Service type: ${values.serviceType}`,
-      `Shift date: ${values.shiftDate}`,
-      `Start time: ${values.startTime}`,
-      `End time: ${values.endTime}`,
-      `Shift type: ${values.shiftType}`,
-      `Assignment location/postcode: ${values.assignmentLocation}`,
-      `One-off or recurring: ${values.frequency}`,
-      `Required duties, training or competencies: ${values.duties || 'Not specified'}`,
-      `Urgency: ${values.urgency || 'Not specified'}`,
-    ].join('\n'))
+    setIsSubmitting(true)
+    setSubmitMessage('')
+    setSubmitError(false)
 
-    window.location.href = `mailto:info@refstaffingltd.co.uk?subject=${subject}&body=${body}`
+    try {
+      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
+
+      if (!apiBaseUrl) {
+        throw new Error('The form is not configured correctly. Please contact REF Staffing.')
+      }
+
+      const response = await fetch(`${apiBaseUrl}/staff-requests`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(values),
+      })
+
+      const result = await response.json().catch(() => ({}))
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || result.message || 'Unable to submit your request. Please try again.'
+        )
+      }
+
+      setSubmitMessage(
+        `Your request has been submitted successfully. Reference: ${result.request_id ?? 'Received'}`
+      )
+      setSubmitError(false)
+    } catch (error) {
+      console.error('Staff request submission failed:', error)
+
+      setSubmitMessage(
+        error instanceof Error
+          ? error.message
+          : 'Something went wrong. Please try again.'
+      )
+      setSubmitError(true)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   function goToStep(nextStep: number) {
@@ -132,7 +156,7 @@ function RequestStaffPage() {
 
   return (
     <>
-      <ApplicationsClosedDialog />
+
       <main className="request-staff-page">
         <section className="request-form-hero">
           <div className="request-form-hero-content">
@@ -314,15 +338,37 @@ function RequestStaffPage() {
                   Previous
                 </button>
               )}
-              <button className="request-form-button primary" type="submit">
-                {step === steps.length - 1 ? 'Submit Request' : 'Next'}
-              </button>
+              <button
+  className="request-form-button primary"
+  type="submit"
+  disabled={isSubmitting}
+>
+  {isSubmitting
+    ? 'Submitting...'
+    : step === steps.length - 1
+      ? 'Submit Request'
+      : 'Next'}
+</button>
             </div>
             {step === steps.length - 1 && (
-              <p className="request-form-submit-note">
-                Your email application will open with the completed request. Review it and press Send to contact REF Staffing Ltd.
-              </p>
-            )}
+  <>
+    <p className="request-form-submit-note">
+      Your request will be submitted securely to REF Staffing Ltd.
+    </p>
+
+    {submitMessage && (
+      <p
+        role="alert"
+        style={{
+          color: submitError ? '#dc2626' : '#15803d',
+          marginTop: '12px',
+        }}
+      >
+        {submitMessage}
+      </p>
+    )}
+  </>
+)}
           </form>
         </section>
       </main>
