@@ -147,6 +147,7 @@ export default function FullRecruitmentApplication({ token }: { token: string })
   const [success, setSuccess] = useState(false)
   const [tokenStatus, setTokenStatus] = useState<'checking' | 'valid' | 'invalid'>('checking')
   const [submitError, setSubmitError] = useState('')
+  const [certificatesUploaded, setCertificatesUploaded] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [data, setData] = useState<FullData>({
     dbsUpdate: '', workforce: '', conditionalCautions: '', convictions: '', dbsCertificate: [],
@@ -235,7 +236,16 @@ export default function FullRecruitmentApplication({ token }: { token: string })
       setLoading(true)
       setSubmitError('')
       try {
-        const responseData = { ...data, dbsCertificate: undefined, trainingCertificates: undefined }
+        if (!certificatesUploaded && (data.dbsCertificate.length || data.trainingCertificates.length)) {
+          const uploadBody = new FormData()
+          data.dbsCertificate.forEach((file) => uploadBody.append('dbsCertificate', file))
+          data.trainingCertificates.forEach((file) => uploadBody.append('trainingCertificates', file))
+          const uploadResponse = await fetch(API_BASE_URL + '/applications/stage2/invitations/' + encodeURIComponent(token) + '/documents', { method: 'POST', body: uploadBody })
+          const uploadResult = await uploadResponse.json().catch(() => ({})) as { error?: string }
+          if (!uploadResponse.ok) throw new Error(uploadResult.error || 'Certificate upload failed. Please try again.')
+          setCertificatesUploaded(true)
+        }
+        const responseData = { ...data, dbsCertificate: undefined, trainingCertificates: undefined, certificatesUploaded }
         const response = await fetch(API_BASE_URL + '/applications/stage2/invitations/' + encodeURIComponent(token), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -253,7 +263,7 @@ export default function FullRecruitmentApplication({ token }: { token: string })
     }
   }
 
-  if (!token) {
+  if (!token || tokenStatus === 'invalid') {
     return (
       <div className="recruitment-application">
         <Hero />
