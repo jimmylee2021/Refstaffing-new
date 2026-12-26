@@ -235,7 +235,7 @@ export default function FullRecruitmentApplication({ token }: { token: string })
       setLoading(true)
       setSubmitError('')
       try {
-        const { dbsCertificate, trainingCertificates, ...responseData } = data
+        const responseData = { ...data, dbsCertificate: undefined, trainingCertificates: undefined }
         const response = await fetch(API_BASE_URL + '/applications/stage2/invitations/' + encodeURIComponent(token), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
