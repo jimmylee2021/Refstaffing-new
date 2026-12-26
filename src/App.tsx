@@ -38,7 +38,9 @@ function App() {
   const isInitialApplication = pathname === '/apply'
   const isInitialConfirmation = pathname === '/initial-application-confirmation'
   const continuationMatch = pathname.match(/^\/complete-application\/(.+)$/)
-  const isFullApplication = Boolean(continuationMatch)
+  const queryToken = new URLSearchParams(window.location.search).get('token')
+  const continuationToken = continuationMatch?.[1] ?? (pathname === '/complete-application' ? queryToken : null)
+  const isFullApplication = pathname === '/complete-application' || Boolean(continuationMatch)
   const isHomePage = pathname === ''
   const isNotFoundPage = !isHomePage
     && !isAboutPage
@@ -164,7 +166,7 @@ function App() {
       ) : isInitialConfirmation ? (
         <Confirmation />
       ) : isFullApplication ? (
-        <FullRecruitmentApplication token={continuationMatch?.[1] ?? ''} />
+        <FullRecruitmentApplication token={continuationToken ?? ''} />
       ) : isRecruitmentAndVettingPage ? (
         <RecruitmentAndVettingPage />
       ) : isServicesPage ? (
