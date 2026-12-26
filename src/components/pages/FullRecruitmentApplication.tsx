@@ -236,16 +236,18 @@ export default function FullRecruitmentApplication({ token }: { token: string })
       setLoading(true)
       setSubmitError('')
       try {
-        if (!certificatesUploaded && (data.dbsCertificate.length || data.trainingCertificates.length)) {
+        let didUploadCertificates = certificatesUploaded
+        if (!didUploadCertificates && (data.dbsCertificate.length || data.trainingCertificates.length)) {
           const uploadBody = new FormData()
           data.dbsCertificate.forEach((file) => uploadBody.append('dbsCertificate', file))
           data.trainingCertificates.forEach((file) => uploadBody.append('trainingCertificates', file))
           const uploadResponse = await fetch(API_BASE_URL + '/applications/stage2/invitations/' + encodeURIComponent(token) + '/documents', { method: 'POST', body: uploadBody })
           const uploadResult = await uploadResponse.json().catch(() => ({})) as { error?: string }
           if (!uploadResponse.ok) throw new Error(uploadResult.error || 'Certificate upload failed. Please try again.')
+          didUploadCertificates = true
           setCertificatesUploaded(true)
         }
-        const responseData = { ...data, dbsCertificate: undefined, trainingCertificates: undefined, certificatesUploaded }
+        const responseData = { ...data, dbsCertificate: undefined, trainingCertificates: undefined, certificatesUploaded: didUploadCertificates }
         const response = await fetch(API_BASE_URL + '/applications/stage2/invitations/' + encodeURIComponent(token), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
