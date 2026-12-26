@@ -1,4 +1,6 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
+
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://grand-cyan-goldfinch-34.hostingersite.com/api/v1').replace(/\/$/, '')
 import SiteFooter from '../layout/SiteFooter'
 import './RecruitmentApplication.css'
 
@@ -45,6 +47,10 @@ type FullData = {
   days: string[]
   shifts: string[]
   minimumNotice: string
+  maximumWeeklyHours: string
+  drivingLicence: string
+  vehicleAccess: string
+  travelLimitations: string
   privacyConsent: boolean
   informationConfirmed: boolean
 }
@@ -139,6 +145,8 @@ export default function FullRecruitmentApplication({ token }: { token: string })
   const [step, setStep] = useState(0)
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
+  const [tokenStatus, setTokenStatus] = useState<'checking' | 'valid' | 'invalid'>('checking')
+  const [submitError, setSubmitError] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [data, setData] = useState<FullData>({
     dbsUpdate: '', workforce: '', conditionalCautions: '', convictions: '', dbsCertificate: [],
@@ -150,9 +158,22 @@ export default function FullRecruitmentApplication({ token }: { token: string })
     regulatoryBody: '', registrationType: '', registrationNumber: '', renewalDate: '',
     registrationConditions: '', trainingCompleted: {}, trainingCompletionDates: {},
     trainingExpiryDates: {}, trainingCertificates: [], days: [], shifts: [], minimumNotice: '',
+    maximumWeeklyHours: '', drivingLicence: '', vehicleAccess: '', travelLimitations: '',
     privacyConsent: false, informationConfirmed: false,
   })
 
+  useEffect(() => {
+    let active = true
+    if (!token || tokenStatus === 'invalid') { setTokenStatus('invalid'); return }
+    fetch(API_BASE_URL + '/applications/stage2/invitations/' + encodeURIComponent(token))
+      .then(async (response) => {
+        const result = await response.json().catch(() => ({})) as { error?: string; valid?: boolean }
+        if (!response.ok || !result.valid) throw new Error(result.error || 'This invitation is invalid or expired.')
+        if (active) setTokenStatus('valid')
+      })
+      .catch(() => { if (active) setTokenStatus('invalid') })
+    return () => { active = false }
+  }, [token])
   function setValue<K extends keyof FullData>(key: K, value: FullData[K]) {
     setData((current) => ({ ...current, [key]: value }))
     setErrors((current) => ({ ...current, [key]: '' }))
@@ -207,15 +228,25 @@ export default function FullRecruitmentApplication({ token }: { token: string })
     return Object.keys(next).length === 0
   }
 
-  function nextStep(event: FormEvent) {
+  async function nextStep(event: FormEvent) {
     event.preventDefault()
     if (!validate()) return
     if (step === steps.length - 1) {
       setLoading(true)
-      window.setTimeout(() => {
-        setLoading(false)
+      setSubmitError('')
+      try {
+        const { dbsCertificate, trainingCertificates, ...responseData } = data
+        const response = await fetch(API_BASE_URL + '/applications/stage2/invitations/' + encodeURIComponent(token), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ payload: responseData }),
+        })
+        const result = await response.json().catch(() => ({})) as { message?: string; error?: string }
+        if (!response.ok) throw new Error(result.error || 'We could not submit your application. Please try again.')
         setSuccess(true)
-      }, 700)
+      } catch (error) {
+        setSubmitError(error instanceof Error ? error.message : 'We could not submit your application. Please try again.')
+      } finally { setLoading(false) }
     } else {
       setStep((current) => current + 1)
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -229,7 +260,7 @@ export default function FullRecruitmentApplication({ token }: { token: string })
         <main className="confirmation-main">
           <div className="confirmation-card">
             <h2>Continuation link unavailable</h2>
-            <p>This mock continuation link is missing or invalid.</p>
+            <p>This Stage 2 invitation is missing, invalid, expired, or has already been used. Please contact the recruitment team for a new link.</p>
             <a className="primary-button" href="/recruitment-and-vetting">Return to recruitment</a>
           </div>
         </main>
@@ -237,6 +268,8 @@ export default function FullRecruitmentApplication({ token }: { token: string })
       </div>
     )
   }
+
+  if (tokenStatus === 'checking') { return <div className="recruitment-application"><Hero /><main className="confirmation-main"><div className="confirmation-card"><h2>Validating your invitation</h2><p>Please wait while we securely check your continuation link.</p></div></main><SiteFooter /></div> }
 
   if (success) {
     return (
@@ -368,11 +401,11 @@ export default function FullRecruitmentApplication({ token }: { token: string })
                   ))}
                 </div>
               </fieldset>
-              <label>Maximum preferred weekly hours<input type="number" /></label>
-              <label>Preferred minimum notice for shifts<input /></label>
-              <label>Full UK driving licence? Yes / No<select><option value="">Select</option><option>Yes</option><option>No</option></select></label>
-              <label>Access to a vehicle for work? Yes / No<select><option value="">Select</option><option>Yes</option><option>No</option></select></label>
-              <label>Any travel limitations relevant to the role?<textarea /></label>
+              <label>Maximum preferred weekly hours<input type="number" min="1" value={data.maximumWeeklyHours} onChange={(event) => setValue('maximumWeeklyHours', event.target.value)} /></label>
+              <label>Preferred minimum notice for shifts<input value={data.minimumNotice} onChange={(event) => setValue('minimumNotice', event.target.value)} /></label>
+              <label>Full UK driving licence? Yes / No<select value={data.drivingLicence} onChange={(event) => setValue('drivingLicence', event.target.value)}><option value="">Select</option><option>Yes</option><option>No</option></select></label>
+              <label>Access to a vehicle for work? Yes / No<select value={data.vehicleAccess} onChange={(event) => setValue('vehicleAccess', event.target.value)}><option value="">Select</option><option>Yes</option><option>No</option></select></label>
+              <label>Any travel limitations relevant to the role?<textarea value={data.travelLimitations} onChange={(event) => setValue('travelLimitations', event.target.value)} /></label>
               <FileUpload label="Upload Certificates Obtained" hint="Maximum 500mb File size" accept=".pdf,.jpg,.jpeg,.png" files={data.trainingCertificates} onChange={(files) => setValue('trainingCertificates', files)} />
             </div>
           )}
@@ -404,6 +437,7 @@ export default function FullRecruitmentApplication({ token }: { token: string })
             </div>
           )}
 
+          {submitError && <p className="field-error" role="alert">{submitError}</p>}
           <div className="application-navigation">
             <button type="button" className="secondary-button" onClick={() => setStep((current) => Math.max(0, current - 1))} disabled={step === 0}>Previous</button>
             <button type="submit" className="primary-button" disabled={loading}>{loading ? 'Submitting...' : step === steps.length - 1 ? 'Submit' : 'Next'}</button>
