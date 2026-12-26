@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import './RequestStaffPage.css'
 import SiteFooter from '../layout/SiteFooter'
+import ApplicationsClosedDialog from '../shared/ApplicationsClosedDialog'
 
 
 type RequestFormValues = {
@@ -156,7 +157,7 @@ function RequestStaffPage() {
 
   return (
     <>
-
+      <ApplicationsClosedDialog />
       <main className="request-staff-page">
         <section className="request-form-hero">
           <div className="request-form-hero-content">
