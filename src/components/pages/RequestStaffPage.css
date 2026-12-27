@@ -436,3 +436,88 @@
     width: 230px;
   }
 }
+
+
+/* Responsive form audit: staffing request */
+.request-form-section,
+.request-form-section form,
+.request-form-fields,
+.request-form-field,
+.request-form-field-row {
+  min-width: 0;
+  max-width: 100%;
+}
+.request-form-field input,
+.request-form-field select,
+.request-form-field textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+.request-form-step {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 620px) {
+  .request-form-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .request-form-pill {
+    max-width: 100%;
+  }
+  .request-form-steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  .request-form-step button {
+    align-items: center;
+    flex-direction: row;
+    min-height: 58px;
+    height: auto;
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+  .request-form-step-number {
+    flex: 0 0 30px;
+    height: 30px;
+    width: 30px;
+  }
+  .request-form-field-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .request-consent {
+    gap: 12px;
+    font-size: 15px;
+  }
+  .request-consent input {
+    flex: 0 0 24px;
+    height: 24px;
+    width: 24px;
+  }
+  .request-form-disclaimer {
+    margin-left: 36px;
+    overflow-wrap: anywhere;
+  }
+  .request-form-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+  .request-form-actions .request-form-button {
+    width: 100%;
+    min-height: 54px;
+  }
+  .request-form-submit-note {
+    text-align: left;
+  }
+}
+@media (max-width: 380px) {
+  .request-form-hero h1 {
+    font-size: 32px;
+  }
+  .request-form-section {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
