@@ -441,3 +441,176 @@
   }
 
 }
+
+
+/* Responsive form audit: initial and Stage 2 recruitment forms */
+.recruitment-application,
+.recruitment-application main,
+.recruitment-application form,
+.application-fields,
+.declaration-fields,
+.privacy-step,
+.training-table,
+.qualification-group {
+  min-width: 0;
+  max-width: 100%;
+}
+.application-hero {
+  height: auto;
+  min-height: 430px;
+  padding: clamp(100px, 13vw, 150px) 24px 64px;
+}
+.application-hero h1 {
+  font-size: clamp(32px, 5vw, 60px);
+  overflow-wrap: anywhere;
+}
+.application-hero p {
+  font-size: clamp(16px, 2vw, 25px);
+  line-height: 1.5;
+}
+.application-main,
+.confirmation-main {
+  width: 100%;
+}
+.application-fields label,
+.declaration-fields label,
+.training-table label,
+.privacy-step label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.application-fields input,
+.application-fields select,
+.application-fields textarea,
+.declaration-fields input,
+.declaration-fields select,
+.declaration-fields textarea,
+.training-table input,
+.privacy-step input,
+.privacy-step select,
+.privacy-step textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+.application-navigation {
+  gap: 16px;
+}
+.primary-button,
+.secondary-button,
+.add-button {
+  max-width: 100%;
+  white-space: normal;
+}
+.selected-file {
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.selected-file span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.training-row {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .application-hero {
+    min-height: 340px;
+    padding: 108px 20px 48px;
+  }
+  .application-form-heading h2 {
+    font-size: clamp(25px, 6vw, 30px);
+    line-height: 1.25;
+  }
+  .application-section-title {
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .application-fields,
+  .declaration-fields,
+  .training-table,
+  .privacy-step {
+    gap: 20px;
+  }
+  .application-fields label,
+  .declaration-fields label:not(.checkbox-row),
+  .training-table label,
+  .privacy-step label:not(.checkbox-row),
+  .file-upload > label {
+    font-size: 16px;
+  }
+  .checkbox-row {
+    font-size: 15px;
+    gap: 11px;
+  }
+  .checkbox-row input,
+  .checkbox-option input,
+  .training-course input {
+    flex: 0 0 22px;
+  }
+  .option-grid {
+    gap: 12px;
+  }
+  .application-navigation {
+    align-items: stretch;
+  }
+  .confirmation-card {
+    margin-top: 16px;
+    padding: 30px 18px;
+  }
+  .confirmation-card h2 {
+    font-size: clamp(25px, 6vw, 34px);
+    line-height: 1.25;
+  }
+}
+@media (max-width: 480px) {
+  .application-main,
+  .confirmation-main {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .application-hero {
+    min-height: 310px;
+    padding: 100px 16px 38px;
+  }
+  .application-hero h1 {
+    font-size: clamp(29px, 8vw, 38px);
+  }
+  .application-pill {
+    margin-bottom: 30px;
+  }
+  .application-fields input,
+  .application-fields select,
+  .application-fields textarea,
+  .declaration-fields input,
+  .declaration-fields select,
+  .declaration-fields textarea,
+  .training-table input,
+  .privacy-step input,
+  .privacy-step select,
+  .privacy-step textarea {
+    border-radius: 8px;
+    padding: 12px 13px;
+  }
+  .file-upload-box {
+    min-height: 170px;
+    padding: 16px 12px;
+  }
+  .file-upload-box input {
+    max-width: 100%;
+    font-size: 13px;
+  }
+  .application-navigation {
+    flex-direction: column-reverse;
+  }
+  .primary-button,
+  .secondary-button,
+  .add-button {
+    min-height: 52px;
+    font-size: 16px;
+  }
+  .selected-file {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
