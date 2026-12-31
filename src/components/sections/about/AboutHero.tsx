@@ -4,8 +4,9 @@ function AboutHero() {
       <div className="about-hero-content">
         <h1>About REF Staffing Ltd</h1>
         <p>
-          REF Staffing Ltd is an independent healthcare and social care staffing
-          business based in Leicester, England.
+          REF Staffing Ltd is based in Leicester, initially focusing on Leicester
+          and Leicestershire, with plans to progressively expand its staffing
+          services across the United Kingdom.
         </p>
         <div className="about-hero-links">
           <span>Healthcare</span>
