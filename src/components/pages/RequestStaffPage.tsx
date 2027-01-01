@@ -377,7 +377,7 @@ function RequestStaffPage() {
         </section>
       </main>
       <SiteFooter />
-      <SuccessDialog open={Boolean(successMessage)} title="Request submitted successfully" message={successMessage} />
+      <SuccessDialog open={Boolean(successMessage)} title="Request submitted successfully" message={successMessage} onClose={() => setSuccessMessage('')} />
     </>
   )
 }
