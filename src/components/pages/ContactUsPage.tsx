@@ -183,7 +183,7 @@ function ContactUsPage() {
         </section>
       </main>
       <SiteFooter />
-      <SuccessDialog open={Boolean(successMessage)} title="Message sent successfully" message={successMessage} />
+      <SuccessDialog open={Boolean(successMessage)} title="Message sent successfully" message={successMessage} onClose={() => setSuccessMessage('')} />
     </>
   )
 }
