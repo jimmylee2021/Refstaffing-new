@@ -1,6 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import SiteFooter from '../layout/SiteFooter'
-import ApplicationsClosedDialog from '../shared/ApplicationsClosedDialog'
 import SuccessDialog from '../shared/SuccessDialog'
 import './RecruitmentApplication.css'
 
@@ -237,7 +236,6 @@ export function InitialRecruitmentForm() {
 
   return (
     <div className="recruitment-application">
-      <ApplicationsClosedDialog />
       <ApplicationHero />
       <main className="application-main">
         <div className="application-pill">Staff Application</div>
