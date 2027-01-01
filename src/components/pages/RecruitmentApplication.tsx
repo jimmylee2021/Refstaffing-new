@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import SiteFooter from '../layout/SiteFooter'
 import ApplicationsClosedDialog from '../shared/ApplicationsClosedDialog'
+import SuccessDialog from '../shared/SuccessDialog'
 import './RecruitmentApplication.css'
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://grand-cyan-goldfinch-34.hostingersite.com/api/v1').replace(/\/$/, '')
@@ -313,18 +314,16 @@ export function InitialRecruitmentForm() {
 }
 
 export function Confirmation({ applicationId }: { applicationId?: number | null }) {
+  const message = applicationId
+    ? `Your initial application has been received. A continuation link will be sent to your email address. Application reference: ${applicationId}`
+    : 'Your initial application has been received. A continuation link will be sent to your email address.'
+
   return (
     <div className="recruitment-application">
       <ApplicationHero />
-      <main className="confirmation-main">
-        <div className="confirmation-card">
-          <h2>Initial application received</h2>
-          <p>Your initial application has been received. A continuation link will be sent to your email address.</p>
-          {applicationId && <p>Application reference: <strong>{applicationId}</strong></p>}
-          <a className="primary-button" href="/recruitment-and-vetting">Return to recruitment</a>
-        </div>
-      </main>
+      <main className="confirmation-main" aria-label="Application confirmation" />
       <SiteFooter />
+      <SuccessDialog open title="Initial application received" message={message} />
     </div>
   )
 }
