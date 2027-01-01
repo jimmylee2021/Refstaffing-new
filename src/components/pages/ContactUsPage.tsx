@@ -31,7 +31,7 @@ function ContactUsPage() {
   const [submitMessage, setSubmitMessage] = useState('')
   const [submitError, setSubmitError] = useState(false)
 
-  async function submitMessage(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmitMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (isSubmitting) return
 
@@ -134,7 +134,7 @@ function ContactUsPage() {
           <div className="contact-form-wrap">
             <h2>Send Message</h2>
             <p>Please fill out the form below with your details and your message to get in touch with us.</p>
-            <form className="contact-form" onSubmit={submitMessage}>
+            <form className="contact-form" onSubmit={handleSubmitMessage}>
               <div className="contact-form-row">
                 <label>First Name<input name="firstName" placeholder="Jane" required /></label>
                 <label>Last Name<input name="lastName" placeholder="Doe" required /></label>
