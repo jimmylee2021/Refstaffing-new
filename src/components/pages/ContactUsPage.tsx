@@ -49,7 +49,7 @@ function ContactUsPage() {
     setSubmitError(false)
 
     try {
-      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\\/+$/, '')
+      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '')
       if (!apiBaseUrl) {
         throw new Error('The contact form is not configured correctly. Please contact REF Staffing by email.')
       }
