@@ -27,17 +27,56 @@ const faqs = [
 
 function ContactUsPage() {
   const [openFaq, setOpenFaq] = useState(0)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitMessage, setSubmitMessage] = useState('')
+  const [submitError, setSubmitError] = useState(false)
 
-  function submitMessage(event: FormEvent<HTMLFormElement>) {
+  async function submitMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    const firstName = String(form.get('firstName') || '')
-    const lastName = String(form.get('lastName') || '')
-    const emailOrPhone = String(form.get('emailOrPhone') || '')
-    const message = String(form.get('message') || '')
-    const subject = encodeURIComponent(`Website enquiry from ${firstName} ${lastName}`)
-    const body = encodeURIComponent(`Name: ${firstName} ${lastName}\nEmail/phone: ${emailOrPhone}\n\n${message}`)
-    window.location.href = `mailto:info@refstaffingltd.co.uk?subject=${subject}&body=${body}`
+    if (isSubmitting) return
+
+    const formElement = event.currentTarget
+    const form = new FormData(formElement)
+    const payload = {
+      firstName: String(form.get('firstName') || '').trim(),
+      lastName: String(form.get('lastName') || '').trim(),
+      emailOrPhone: String(form.get('emailOrPhone') || '').trim(),
+      message: String(form.get('message') || '').trim(),
+    }
+
+    setIsSubmitting(true)
+    setSubmitMessage('')
+    setSubmitError(false)
+
+    try {
+      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\\/+$/, '')
+      if (!apiBaseUrl) {
+        throw new Error('The contact form is not configured correctly. Please contact REF Staffing by email.')
+      }
+
+      const response = await fetch(`${apiBaseUrl}/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      const result = await response.json().catch(() => ({}))
+
+      if (!response.ok) {
+        throw new Error(result.error || 'We could not send your message. Please try again.')
+      }
+
+      setSubmitMessage(result.message || 'Your message has been sent successfully. The REF Staffing team will be in touch.')
+      setSubmitError(false)
+      formElement.reset()
+    } catch (error) {
+      console.error('Contact form submission failed:', error)
+      setSubmitMessage(
+        error instanceof Error ? error.message : 'Something went wrong. Please try again.'
+      )
+      setSubmitError(true)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -102,7 +141,12 @@ function ContactUsPage() {
               </div>
               <label>Email or phone number<input name="emailOrPhone" placeholder="janedoe@gmail.com / 41223748" required /></label>
               <label>Message<textarea name="message" placeholder="Write message here" required /></label>
-              <button className="button button-navy" type="submit">Send</button>
+              <button className="button button-navy" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Sending...' : 'Send'}</button>
+              {submitMessage && (
+                <p role={submitError ? 'alert' : 'status'} style={{ color: submitError ? '#dc2626' : '#15803d', marginTop: '12px' }}>
+                  {submitMessage}
+                </p>
+              )}
             </form>
           </div>
         </section>
