@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://grand-cyan-goldfinch-34.hostingersite.com/api/v1').replace(/\/$/, '')
 import SiteFooter from '../layout/SiteFooter'
+import SuccessDialog from '../shared/SuccessDialog'
 import './RecruitmentApplication.css'
 
 type FullData = {
@@ -287,14 +288,13 @@ export default function FullRecruitmentApplication({ token }: { token: string })
     return (
       <div className="recruitment-application">
         <Hero />
-        <main className="confirmation-main">
-          <div className="confirmation-card">
-            <h2>Application submitted successfully</h2>
-            <p>Your completed application has been received.</p>
-            <a className="primary-button" href="/recruitment-and-vetting">Return to recruitment</a>
-          </div>
-        </main>
+        <main className="confirmation-main" aria-label="Application confirmation" />
         <SiteFooter />
+        <SuccessDialog
+          open
+          title="Application submitted successfully"
+          message="Your completed application has been received."
+        />
       </div>
     )
   }

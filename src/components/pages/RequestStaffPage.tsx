@@ -2,6 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import './RequestStaffPage.css'
 import SiteFooter from '../layout/SiteFooter'
 import ApplicationsClosedDialog from '../shared/ApplicationsClosedDialog'
+import SuccessDialog from '../shared/SuccessDialog'
 
 
 type RequestFormValues = {
@@ -85,6 +86,7 @@ function RequestStaffPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitMessage, setSubmitMessage] = useState('')
   const [submitError, setSubmitError] = useState(false)
+  const [successMessage, setSuccessMessage] = useState('')
 
   function updateValue<Key extends keyof RequestFormValues>(
     key: Key,
@@ -132,9 +134,10 @@ function RequestStaffPage() {
         )
       }
 
-      setSubmitMessage(
+      setSuccessMessage(
         `Your request has been submitted successfully. Reference: ${result.request_id ?? 'Received'}`
       )
+      setSubmitMessage('')
       setSubmitError(false)
     } catch (error) {
       console.error('Staff request submission failed:', error)
@@ -357,7 +360,7 @@ function RequestStaffPage() {
       Your request will be submitted securely to REF Staffing Ltd.
     </p>
 
-    {submitMessage && (
+    {submitMessage && submitError && (
       <p
         role="alert"
         style={{
@@ -374,6 +377,7 @@ function RequestStaffPage() {
         </section>
       </main>
       <SiteFooter />
+      <SuccessDialog open={Boolean(successMessage)} title="Request submitted successfully" message={successMessage} onClose={() => setSuccessMessage('')} />
     </>
   )
 }

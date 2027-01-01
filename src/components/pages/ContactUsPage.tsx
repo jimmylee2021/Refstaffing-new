@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import './ContactUsPage.css'
 import SiteFooter from '../layout/SiteFooter'
+import SuccessDialog from '../shared/SuccessDialog'
 
 const faqs = [
   {
@@ -30,6 +31,7 @@ function ContactUsPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitMessage, setSubmitMessage] = useState('')
   const [submitError, setSubmitError] = useState(false)
+  const [successMessage, setSuccessMessage] = useState('')
 
   async function handleSubmitMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -65,7 +67,8 @@ function ContactUsPage() {
         throw new Error(result.error || 'We could not send your message. Please try again.')
       }
 
-      setSubmitMessage(result.message || 'Your message has been sent successfully. The REF Staffing team will be in touch.')
+      setSuccessMessage(result.message || 'Your message has been sent successfully. The REF Staffing team will be in touch.')
+      setSubmitMessage('')
       setSubmitError(false)
       formElement.reset()
     } catch (error) {
@@ -142,7 +145,7 @@ function ContactUsPage() {
               <label>Email or phone number<input name="emailOrPhone" placeholder="janedoe@gmail.com / 41223748" required /></label>
               <label>Message<textarea name="message" placeholder="Write message here" required /></label>
               <button className="button button-navy" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Sending...' : 'Send'}</button>
-              {submitMessage && (
+              {submitMessage && submitError && (
                 <p role={submitError ? 'alert' : 'status'} style={{ color: submitError ? '#dc2626' : '#15803d', marginTop: '12px' }}>
                   {submitMessage}
                 </p>
@@ -180,6 +183,7 @@ function ContactUsPage() {
         </section>
       </main>
       <SiteFooter />
+      <SuccessDialog open={Boolean(successMessage)} title="Message sent successfully" message={successMessage} onClose={() => setSuccessMessage('')} />
     </>
   )
 }
