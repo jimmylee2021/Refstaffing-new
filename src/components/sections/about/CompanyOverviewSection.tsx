@@ -1,9 +1,9 @@
 import { companyStandards } from '../../../data/aboutContent'
 
 const performanceHighlights = [
-  { value: '100%', description: 'Skilled, qualified and competent' },
-  { value: '90%', description: 'Skilled support for individuals' },
-  { value: '89%', description: 'Dependable staffing when you need it' },
+  { value: 'Care', description: 'Person-centred staffing approach' },
+  { value: 'Grade', description: 'Role-appropriate compliance checks' },
+  { value: 'Help', description: 'Professional client communication' },
 ]
 
 function CompanyOverviewSection() {

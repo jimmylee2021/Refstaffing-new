@@ -23,11 +23,11 @@ function SiteFooter() {
 
         <div className="footer-column">
           <h2>Company</h2>
-          <a href="#home">Home</a>
-          <a href="#about">About Us</a>
-          <a href="#contact">Contact us</a>
-          <a href="#join">Recruitment</a>
-          <a href="#contact">Request Staff</a>
+          <a href="/#home">Home</a>
+          <a href="/about-us">About Us</a>
+          <a href="/contact-us">Contact us</a>
+          <a href="/recruitment-and-vetting">Recruitment</a>
+          <a href="/request-staff">Request Staff</a>
         </div>
 
         <div className="footer-column footer-contact">
@@ -40,10 +40,10 @@ function SiteFooter() {
 
         <div className="footer-column">
           <h2>Socials</h2>
-          <a href="#contact">Instagram</a>
-          <a href="#contact">TikTok</a>
-          <a href="#contact">LinkedIn</a>
-          <a href="#contact">Twitter</a>
+          <span>Instagram</span>
+          <span>TikTok</span>
+          <span>LinkedIn</span>
+          <span>Twitter</span>
         </div>
 
         <div className="footer-question">
@@ -66,9 +66,8 @@ function SiteFooter() {
       </div>
 
       <div className="footer-bottom">
-        <span>Copyright © 2026 REF Staffing L.T.D. All rights reserved.</span>
+        <span>Copyright © {new Date().getFullYear()} REF Staffing L.T.D. All rights reserved.</span>
         <div>
-          <a href="#contact">Terms of Use</a>
           <a href="/privacy-policy">Privacy Policy</a>
         </div>
       </div>
